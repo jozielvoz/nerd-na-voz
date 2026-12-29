@@ -246,11 +246,9 @@ ${p.html}
   const bioLinks = [
     ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/'],
     ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog'],
-    ['Instagram @jozielvoz', 'Aulas de canto e técnica vocal', 'https://www.instagram.com/jozielvoz'],
-    ['Instagram @josielreels', 'Vídeos curtos', 'https://www.instagram.com/josielreels'],
-    ['TikTok @josielsoaresshop', 'Achados e vídeos', 'https://www.tiktok.com/@josielsoaresshop'],
-    ['Facebook Josiel Soares', 'Página oficial', 'https://www.facebook.com/profile.php?id=101177105078549'],
-    ['Instagram @dons_emlouvor', 'Ministério de louvor', 'https://www.instagram.com/dons_emlouvor'],
+    ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_'],
+    ['TikTok @jozielvoz', 'Vídeos curtos', 'https://www.tiktok.com/@jozielvoz'],
+    ['YouTube @nerdnavoz', 'Vídeos longos', 'https://www.youtube.com/@nerdnavoz'],
   ];
   await mkdir(path.join(dist, 'bio'), { recursive: true });
   await writeFile(path.join(dist, 'bio', 'index.html'), layout({
