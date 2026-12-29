@@ -1,0 +1,61 @@
+# Painel de publicação do Nerd na Voz (Decap CMS)
+# Login com a conta GitHub do Josiel. Ao publicar, o Decap faz commit
+# neste repositório e o Cloudflare Pages reconstrói o site sozinho.
+backend:
+  name: github
+  repo: jozielvoz/nerd-na-voz
+  branch: main
+
+# Endereço público do site (usado nos links do painel)
+site_url: https://nerdnavoz.com
+display_url: https://nerdnavoz.com
+
+# Imagens enviadas pelo painel
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+locale: pt
+
+collections:
+  - name: artigos
+    label: Artigos do blog
+    label_singular: Artigo
+    folder: content/artigos
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{pillar}} ({{date}})"
+    fields:
+      - label: Título
+        name: title
+        widget: string
+      - label: Data
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+      - label: Pilar
+        name: pillar
+        widget: select
+        options:
+          - Ciência musical
+          - Musicologia
+          - Teologia musical
+          - Antropologia vocal e musical
+          - História
+          - Psicologia musical
+          - Voz falada
+          - Voz cantada
+          - Cinema e música
+      - label: Resumo
+        name: summary
+        widget: text
+        hint: Uma ou duas frases que aparecem na lista do blog.
+      - label: Rascunho (não publicar ainda)
+        name: draft
+        widget: boolean
+        default: false
+        hint: Ligado = o artigo fica guardado e não aparece no site.
+      - label: Texto do artigo
+        name: body
+        widget: markdown

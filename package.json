@@ -1,0 +1,1 @@
+{"description":"Site nerdnavoz.com — home, blog e painel Decap CMS. Build estático em Node, sem dependências.","name":"nerd-na-voz","private":true,"scripts":{"build":"node build.mjs"},"type":"module","version":"1.0.0"}

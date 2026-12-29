@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Nerd na Voz — a voz estudada por todos os lados</title>
+<meta name="description" content="Nerd na Voz: ciência musical, musicologia, teologia musical, antropologia vocal, história, psicologia musical, técnica da voz falada e cantada — e a voz no cinema: dublagem, interpretação, canções e trilhas sonoras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,900&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --surface2:#e6edf2;
+  --ink:#10233b; --muted:#4d6178; --line:#c9d6e2;
+  --coral:#d94f26; --coral-ink:#ffffff;
+  --teal:#0e7c7b; --mustard:#c98f12;
+  --panel:#0d1d33; --panel2:#152a47; --panel-ink:#eef4fa; --panel-muted:#a9bccd; --panel-line:#2a4568;
+  --shadow:10px 10px 0 rgba(16,35,59,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1524; --surface:#122238; --surface2:#1a2f4c;
+    --ink:#eef4fa; --muted:#a9bccd; --line:#27405e;
+    --coral:#ff7a4d; --coral-ink:#1c0d05;
+    --teal:#3ec6c2; --mustard:#e9b44c;
+    --panel:#081120; --panel2:#101f36; --panel-line:#22385a;
+    --shadow:10px 10px 0 rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Libre Franklin",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.05;margin:0;font-weight:900}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:76px 0}
+.sec-tag{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--coral);display:flex;align-items:center;gap:12px}
+.sec-tag::after{content:"";height:1px;background:var(--line);flex:1}
+.sec-head{max-width:760px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.1rem,5vw,3.3rem);margin:14px 0 14px}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 24px;
+  border:2px solid var(--ink);border-radius:4px;font-weight:700;font-size:1rem;
+  text-decoration:none;cursor:pointer;font-family:"Libre Franklin",sans-serif;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn-coral{background:var(--coral);border-color:var(--coral);color:var(--coral-ink)}
+.btn-coral:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--surface2)}
+.btn-light{background:transparent;color:var(--panel-ink);border-color:var(--panel-muted)}
+.btn-light:hover{background:var(--panel2)}
+
+/* nav */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:20px;min-height:66px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;padding:8px 0}
+.logo .word{font-family:"Source Serif 4",serif;font-weight:900;font-size:1.45rem;letter-spacing:-.01em;line-height:1}
+.logo .word em{font-style:italic;color:var(--coral)}
+.logo .sub{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:600;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center;border-radius:4px}
+.nav-links a:hover{background:var(--surface2);color:var(--coral)}
+.nav-cta{margin-left:8px;min-height:44px;padding:9px 18px;font-size:.95rem}
+@media(max-width:860px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+@media(max-width:520px){
+  .nav-in{gap:10px}
+  .logo .word{font-size:1.15rem}
+  .logo svg{width:32px}
+  .nav-cta{padding:8px 12px;font-size:.82rem;white-space:nowrap}
+  .btn{max-width:100%;text-align:center;justify-content:center}
+}
+
+/* hero */
+.hero{padding:54px 0 66px;border-bottom:3px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:38px}}
+.hero .edition{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--teal)}
+.hero h1{font-size:clamp(2.9rem,7.4vw,5.2rem);margin:16px 0 20px;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero h1 .u{box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--mustard) 45%,transparent)}
+.hero .sub{font-size:1.18rem;color:var(--muted);max-width:35em}
+.hero .sub strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 38px}
+.index-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.index-strip div{padding:16px 14px 2px 0}
+.index-strip b{display:block;font-family:"Source Serif 4",serif;font-size:2rem;font-weight:900;line-height:1}
+.index-strip span{color:var(--muted);font-size:.9rem}
+@media(max-width:520px){.index-strip{grid-template-columns:1fr 1fr}.index-strip div:last-child{grid-column:span 2}}
+.cover{position:relative;justify-self:center;width:min(100%,480px)}
+.cover figure{margin:0;border:2px solid var(--ink);box-shadow:14px 14px 0 var(--teal);background:var(--panel)}
+.cover-art{
+  aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;
+  padding:34px 32px 92px;color:var(--panel-ink);
+  background:
+    radial-gradient(circle at 88% 8%,rgba(79,179,232,.28),transparent 42%),
+    linear-gradient(160deg,var(--panel2),var(--panel) 62%);
+}
+.cover-art .ca-top{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--panel-muted);display:flex;justify-content:space-between;gap:14px}
+.cover-art .ca-words{font-family:"Source Serif 4",serif;font-weight:900;font-style:italic;font-size:clamp(2.6rem,9vw,4.1rem);line-height:1.04;letter-spacing:-.01em}
+.cover-art .ca-words span{display:block}
+.cover-art .ca-words .w-coral{color:var(--coral)}
+.cover-art .ca-words .w-teal{color:#3ec6c2}
+.cover-art .ca-words .w-mustard{color:var(--mustard)}
+.cover-art .ca-wave{display:flex;align-items:center;gap:5px;height:64px}
+.cover-art .ca-wave i{flex:1;background:#7fd1c8;border-radius:2px;height:var(--h,30%)}
+.cover-art .ca-wave i:nth-child(3n){background:var(--mustard)}
+.cover-art .ca-wave i:nth-child(4n){background:var(--coral)}
+.cover-art .ca-foot{font-family:"Source Serif 4",serif;font-style:italic;font-weight:700;font-size:1.35rem}
+.cover-art .ca-foot em{color:var(--coral)}
+@media(max-width:520px){.cover-art{padding:26px 22px 104px}}
+.cover figcaption{
+  position:absolute;left:-14px;bottom:26px;background:var(--surface);color:var(--ink);
+  border:2px solid var(--ink);padding:10px 14px;max-width:250px;
+  font-size:.88rem;line-height:1.4;box-shadow:5px 5px 0 var(--ink);
+}
+.cover figcaption b{color:var(--coral)}
+@media(max-width:520px){.cover figcaption{left:8px;bottom:10px;max-width:210px}}
+
+/* marquee */
+.marquee{background:var(--panel);color:var(--panel-ink);overflow:hidden;padding:13px 0;border-bottom:3px solid var(--ink)}
+.marquee-track{display:flex;width:max-content;animation:scroll 34s linear infinite;font-family:"Source Serif 4",serif;font-style:italic;font-weight:700;font-size:1.12rem}
+.marquee-track span{padding:0 16px;white-space:nowrap}
+.marquee-track .dot{color:var(--mustard);padding:0;font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.manifesto{padding:64px 0}
+.manifesto blockquote{
+  margin:0;font-family:"Source Serif 4",serif;font-weight:700;
+  font-size:clamp(1.55rem,3.6vw,2.5rem);line-height:1.28;max-width:22em;
+}
+.manifesto blockquote em{color:var(--coral)}
+.manifesto .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+@media(max-width:820px){.manifesto .cols{grid-template-columns:1fr;gap:26px}}
+.manifesto .side{color:var(--muted);border-top:2px solid var(--ink);padding-top:18px}
+.manifesto .side p+p{margin-top:12px}
+.manifesto .side strong{color:var(--ink)}
+
+/* pilares */
+.pilar-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:30px;align-items:start}
+@media(max-width:860px){.pilar-grid{grid-template-columns:1fr}}
+.pilar-list{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.pilar{
+  text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:17px 10px;cursor:pointer;color:var(--ink);font-family:"Libre Franklin",sans-serif;
+  display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;min-height:66px;
+}
+.pilar .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--muted);font-size:.9rem}
+.pilar b{font-family:"Source Serif 4",serif;font-size:1.28rem;font-weight:700;line-height:1.15;display:block}
+.pilar small{color:var(--muted);font-size:.92rem}
+.pilar .arrow{font-size:1.25rem;color:var(--muted);transition:transform .15s,color .15s}
+.pilar:hover{background:var(--surface)}
+.pilar[aria-pressed="true"]{background:var(--panel);color:var(--panel-ink)}
+.pilar[aria-pressed="true"] small{color:var(--panel-muted)}
+.pilar[aria-pressed="true"] .n{color:var(--mustard)}
+.pilar[aria-pressed="true"] .arrow{color:var(--coral);transform:translateX(4px)}
+.pilar-panel{
+  background:var(--surface);border:2px solid var(--ink);box-shadow:var(--shadow);
+  padding:32px;position:sticky;top:92px;
+}
+@media(max-width:860px){.pilar-panel{position:static;padding:24px 20px}}
+.pilar-panel .pp-tag{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--teal)}
+.pilar-panel h3{font-size:2rem;margin:10px 0 8px}
+.pilar-panel .question{font-family:"Source Serif 4",serif;font-style:italic;font-size:1.3rem;line-height:1.35;color:var(--coral);margin-bottom:14px}
+.pilar-panel>p{color:var(--muted)}
+.pilar-panel h4{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.pilar-panel ul{margin:0;padding:0;list-style:none}
+.pilar-panel li{display:flex;gap:11px;padding:8px 0;border-top:1px dashed var(--line)}
+.pilar-panel li::before{content:"—";color:var(--coral);font-weight:800}
+.tags{margin-top:4px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;background:var(--bg)}
+
+/* falada x cantada */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.duo-card{border:2px solid var(--ink);padding:30px;background:var(--surface)}
+.duo-card.falada{box-shadow:10px 10px 0 var(--mustard)}
+.duo-card.cantada{box-shadow:10px 10px 0 var(--coral)}
+.duo-card .dc-tag{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--teal)}
+.duo-card h3{font-size:1.85rem;margin:10px 0 12px}
+.duo-card>p{color:var(--muted)}
+.duo-card ul{margin:18px 0 0;padding:0;list-style:none}
+.duo-card li{display:flex;gap:11px;padding:9px 0;border-top:1px dashed var(--line);font-weight:500}
+.duo-card li::before{content:"▸";color:var(--coral);font-weight:800}
+.duo-note{margin-top:26px;color:var(--muted);max-width:52em}
+.duo-note strong{color:var(--ink)}
+
+/* laboratório */
+.tool{background:var(--panel);color:var(--panel-ink);border:2px solid var(--ink);padding:38px;box-shadow:14px 14px 0 var(--teal)}
+@media(max-width:640px){.tool{padding:24px 16px}}
+.tool .sec-tag{color:var(--mustard)}
+.tool .sec-tag::after{background:var(--panel-line)}
+.tool h2{font-size:clamp(2rem,4.6vw,3rem);margin:14px 0 12px}
+.tool .lead{color:var(--panel-muted);max-width:46em}
+.tool .lead strong{color:var(--panel-ink)}
+.mode-row{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+.mode{
+  min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--panel-muted);
+  background:transparent;color:var(--panel-ink);font-weight:700;font-size:.97rem;cursor:pointer;
+  font-family:"Libre Franklin",sans-serif;
+}
+.mode[aria-pressed="true"]{background:var(--mustard);border-color:var(--mustard);color:#241a02}
+.mode-hint{color:var(--panel-muted);font-size:.95rem;margin:10px 0 20px;max-width:46em}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:6px 0 22px}
+.key{
+  min-height:58px;border:2px solid #000;border-radius:6px;cursor:pointer;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem;
+  background:#f4f7fa;color:#10233b;transition:transform .1s,background .1s;padding:6px 2px;
+}
+.key small{display:block;font-size:.62rem;font-weight:500;opacity:.65}
+.key.black{background:#1d3557;color:#c8d8ea;border-color:#33527d}
+.key:hover{transform:translateY(-2px)}
+.key.in-range{background:#7fd1c8;color:#05302c}
+.key.endpoint{background:var(--coral);color:#fff}
+.result{border:2px dashed var(--panel-line);padding:24px;background:var(--panel2)}
+.result .r-empty{color:var(--panel-muted)}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:700px){.result-grid{grid-template-columns:1fr 1fr}}
+.result-grid .cell b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--panel-muted);margin-bottom:5px}
+.result-grid .cell span{font-family:"Source Serif 4",serif;font-weight:900;font-size:1.55rem;color:var(--mustard)}
+.range-bar{margin-top:20px}
+.range-bar .rb-head{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--panel-muted);margin-bottom:7px}
+.rb-track{height:14px;border:2px solid #000;background:#0a182c;position:relative}
+.rb-fill{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#7fd1c8 0 10px,#4fb3a9 10px 20px);transition:left .5s,width .5s}
+.tool-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.tool-foot .note{color:var(--panel-muted);font-size:.89rem;flex:1;min-width:230px}
+
+/* estudos */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter{
+  min-height:45px;padding:9px 18px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--surface);color:var(--ink);font-weight:700;font-size:.95rem;cursor:pointer;
+  font-family:"Libre Franklin",sans-serif;
+}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--coral)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{border:2px solid var(--ink);background:var(--surface);display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(16,35,59,.14)}
+.card[hidden]{display:none}
+.poster{min-height:138px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.poster .cat{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.38);align-self:flex-start;padding:5px 10px;border-radius:999px}
+.poster .big{font-family:"Source Serif 4",serif;font-weight:900;font-style:italic;font-size:1.9rem;line-height:1.05}
+.p-navy{background:linear-gradient(135deg,#1d3557,#0d1d33)}
+.p-coral{background:linear-gradient(135deg,#d94f26,#7c2a10)}
+.p-teal{background:linear-gradient(135deg,#0e7c7b,#053f3e)}
+.p-mustard{background:linear-gradient(135deg,#b57f0e,#5f4204)}
+.p-plum{background:linear-gradient(135deg,#5b3a8e,#2c1a4d)}
+.p-slate{background:linear-gradient(135deg,#3d5a80,#16283f)}
+.poster::after{content:"";position:absolute;right:-34px;top:-34px;width:128px;height:128px;border:2px solid rgba(255,255,255,.35);border-radius:50%;box-shadow:0 0 0 16px rgba(255,255,255,.08),0 0 0 34px rgba(255,255,255,.05)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:1.32rem;line-height:1.18}
+.card-body p{color:var(--muted);font-size:.97rem}
+.card-body .more{display:none;border-top:1px dashed var(--line);padding-top:11px}
+.card.open .more{display:block}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pauta-btn{min-height:44px;border:none;background:none;font-weight:700;color:var(--coral);cursor:pointer;font-size:.95rem;padding:10px 4px;font-family:"Libre Franklin",sans-serif;white-space:nowrap}
+
+/* cinema */
+.cinema{background:var(--panel);color:var(--panel-ink);border-block:3px solid var(--ink)}
+.cinema .sec-tag{color:var(--mustard)}
+.cinema .sec-tag::after{background:var(--panel-line)}
+.cinema .sec-head p{color:var(--panel-muted)}
+.cinema .sec-head p strong{color:var(--panel-ink)}
+.cinema-rows{border-top:2px solid var(--panel-ink)}
+.crow{display:grid;grid-template-columns:64px 1fr 1.15fr;gap:26px;padding:30px 6px;border-bottom:1px solid var(--panel-line);align-items:start}
+.crow .cn{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--mustard);font-size:1rem;padding-top:6px}
+.crow h3{font-size:clamp(1.55rem,3.2vw,2.15rem)}
+.crow h3 em{color:var(--coral);font-style:italic}
+.crow p{color:var(--panel-muted)}
+.crow p strong{color:var(--panel-ink)}
+.crow .ex{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#7fd1c8}
+@media(max-width:760px){.crow{grid-template-columns:48px 1fr}.crow .cbody{grid-column:2}}
+
+/* aulas */
+.aulas-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+@media(max-width:860px){.aulas-grid{grid-template-columns:1fr;gap:36px}}
+.aulas h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:14px 0 16px}
+.aulas h2 em{color:var(--coral)}
+.aulas .lead{color:var(--muted);font-size:1.09rem;max-width:36em}
+.aulas ul{list-style:none;padding:0;margin:24px 0 32px;display:flex;flex-direction:column;gap:12px}
+.aulas li{display:flex;gap:12px;align-items:flex-start}
+.aulas li::before{content:"▸";color:var(--coral);font-weight:800}
+.profile-card{background:var(--surface);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--mustard);padding:30px;transform:rotate(1.2deg)}
+.profile-card .pc-tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+.profile-card .pc-name{font-family:"Source Serif 4",serif;font-weight:900;font-size:2.1rem;line-height:1.05;margin-bottom:6px}
+.profile-card .pc-role{color:var(--muted);margin-bottom:18px}
+.pc-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line);font-size:.98rem}
+.pc-row b{color:var(--muted);font-weight:600}
+.pc-row span{font-weight:700;text-align:right}
+.pc-row span.teal{color:var(--teal)}
+
+/* faq + final */
+.faq{max-width:840px}
+details{border:2px solid var(--ink);background:var(--surface);margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;font-size:1.08rem;padding:18px 22px;min-height:56px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Source Serif 4",serif;font-size:1.6rem;color:var(--coral);flex:none;line-height:1}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 22px 20px;color:var(--muted)}
+.final{text-align:center;padding:88px 0;border-top:3px solid var(--ink)}
+.final h2{font-size:clamp(2.6rem,7vw,4.6rem);margin-bottom:18px}
+.final h2 em{color:var(--coral)}
+.final p{color:var(--muted);max-width:38em;margin:0 auto 32px;font-size:1.12rem}
+.final .hero-ctas{justify-content:center;margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:.92rem}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.foot-in .mono{font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo" aria-label="Nerd na Voz — início">
+      <svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="13" r="9" stroke="#0e7c7b" stroke-width="3.5"/>
+        <circle cx="31" cy="13" r="9" stroke="#d94f26" stroke-width="3.5"/>
+        <path d="M20 11h2" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="word">nerd <em>na</em> voz</span>
+        <span class="sub">ciência · história · fé · cinema</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#pilares">Pilares</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#estudos">Estudos</a>
+      <a href="#cinema">Cinema &amp; voz</a>
+      <a href="#aulas">Aulas</a>
+    </nav>
+    <a class="btn btn-coral nav-cta" href="https://www.instagram.com/jozielvoz/" target="_blank" rel="noopener">@jozielvoz</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="edition">nerdnavoz.com · um olhar nerd sobre a voz humana</p>
+        <h1>A voz, estudada <em>por todos</em> os <span class="u">lados</span>.</h1>
+        <p class="sub">O <strong>Nerd na Voz</strong> investiga o instrumento que você carrega na garganta com as ferramentas de várias ciências: <strong>ciência musical, musicologia, teologia, antropologia, história e psicologia</strong> — sem esquecer a prática, da <strong>voz falada à cantada</strong>, e as nerdices da <strong>voz no cinema</strong>.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-coral" href="#pilares">Conhecer os pilares ↓</a>
+          <a class="btn btn-ghost" href="#laboratorio">Medir minha extensão</a>
+        </div>
+        <div class="index-strip" aria-label="Resumo do projeto">
+          <div><b>8</b><span>campos de estudo, um só instrumento</span></div>
+          <div><b>2</b><span>vozes em foco: a falada e a cantada</span></div>
+          <div><b>1</b><span>pergunta por trás de tudo: por que a voz nos move?</span></div>
+        </div>
+      </div>
+      <div class="cover">
+        <figure>
+          <div class="cover-art">
+            <p class="ca-top"><span>nerd na voz</span><span>estudos da voz humana</span></p>
+            <p class="ca-words" aria-hidden="true">
+              <span>ciência,</span>
+              <span class="w-teal">história,</span>
+              <span class="w-mustard">fé &amp;</span>
+              <span class="w-coral">cinema</span>
+            </p>
+            <div class="ca-wave" aria-hidden="true">
+              <i style="--h:22%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:38%"></i><i style="--h:95%"></i><i style="--h:58%"></i><i style="--h:30%"></i><i style="--h:72%"></i><i style="--h:100%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:26%"></i><i style="--h:86%"></i><i style="--h:52%"></i><i style="--h:34%"></i><i style="--h:78%"></i><i style="--h:42%"></i><i style="--h:18%"></i>
+            </div>
+            <p class="ca-foot">…ouvidos numa <em>única voz</em>.</p>
+          </div>
+          <figcaption><b>Em defesa dos artistas reais:</b> a arte deste projeto é feita por gente, para gente.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto">
+    <div class="wrap cols">
+      <blockquote>Nerd, aqui, é quem não se contenta com <em>“é bonito”</em> — quer saber por quê, de onde veio, o que acontece no corpo, na mente, na cultura e na fé quando alguém abre a boca e canta.</blockquote>
+      <div class="side">
+        <p><strong>O que não é:</strong> nada de cultura pop em geral. Quando o cinema aparece, o recorte é sempre a voz dentro do filme — a dublagem, a interpretação, a canção, a trilha.</p>
+        <p><strong>O que é:</strong> um espaço de estudo e prática vocal, conduzido por quem canta, ensina e dirige música — com curiosidade de pesquisador e linguagem de gente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PILARES -->
+  <section id="pilares" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">01 · Os pilares</p>
+        <h2>Oito campos, uma garganta</h2>
+        <p>Cada pilar olha para a voz de um ângulo diferente. Toque em um deles para ver a pergunta que o move, o que ele investiga e os temas que nascem daí.</p>
+      </div>
+      <div class="pilar-grid">
+        <div class="pilar-list" id="pilarList" role="group" aria-label="Pilares do Nerd na Voz"></div>
+        <div class="pilar-panel" id="pilarPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOZ FALADA X CANTADA -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">02 · Técnica vocal</p>
+        <h2>Você tem duas vozes. As duas se treinam.</h2>
+        <p>A técnica vocal do Nerd na Voz não serve só para quem canta: a voz que você usa para falar, ensinar, pregar, dublar e apresentar também é instrumento — e também cansa, também evolui.</p>
+      </div>
+      <div class="duo">
+        <article class="duo-card falada">
+          <p class="dc-tag">Voz falada</p>
+          <h3>Falar bem, sem se esgotar</h3>
+          <p>Para quem usa a voz como ferramenta de trabalho e de presença: professores, pregadores, locutores, dubladores, apresentadores — e qualquer pessoa que queira ser ouvida com clareza.</p>
+          <ul>
+            <li>Projeção sem gritar: volume com apoio, não com força</li>
+            <li>Dicção e articulação: cada palavra no lugar</li>
+            <li>Ritmo, pausa e entonação: a música escondida na fala</li>
+            <li>Resistência vocal para falar por horas sem rouquidão</li>
+          </ul>
+        </article>
+        <article class="duo-card cantada">
+          <p class="dc-tag">Voz cantada</p>
+          <h3>Cantar com técnica e intenção</h3>
+          <p>Para quem canta no louvor, no palco ou no quarto: entender a própria voz para parar de imitar no escuro e começar a escolher como soar.</p>
+          <ul>
+            <li>Extensão, tessitura e passagem de registro</li>
+            <li>Afinação, timbre e ressonância sob controle</li>
+            <li>Respiração e apoio a serviço da frase musical</li>
+            <li>Interpretação: técnica que vira emoção, não exibição</li>
+          </ul>
+        </article>
+      </div>
+      <p class="duo-note">E as duas se alimentam: <strong>quem treina a voz falada canta com mais clareza de texto</strong>; quem treina a cantada fala com mais presença e fôlego. É o mesmo instrumento, em dois modos de uso.</p>
+    </div>
+  </section>
+
+  <!-- LABORATÓRIO -->
+  <section id="laboratorio" style="padding-top:8px">
+    <div class="wrap">
+      <div class="tool">
+        <p class="sec-tag">03 · Laboratório da voz</p>
+        <h2>Qual é a sua extensão vocal?</h2>
+        <p class="lead">Toque nas notas, acompanhe com a voz e marque os extremos que você alcança <strong>sem forçar</strong>. Escolha o modo — cantada ou falada — e veja o alcance em semitons, oitavas e região predominante.</p>
+        <div class="mode-row" role="group" aria-label="Modo de medição">
+          <button class="mode" type="button" data-mode="cantada" aria-pressed="true">Voz cantada</button>
+          <button class="mode" type="button" data-mode="falada" aria-pressed="false">Voz falada</button>
+        </div>
+        <p class="mode-hint" id="modeHint"></p>
+        <div class="keys" id="keys" role="group" aria-label="Teclado de notas de Dó 3 a Dó 6"></div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="tool-foot">
+          <p class="note">Extensão não é classificação vocal: tenor, soprano e afins dependem de timbre e tessitura, e isso só uma avaliação ao vivo confirma. Dor ou rouquidão ao usar a voz = pare e procure um profissional.</p>
+          <button class="btn btn-light" id="resetRange" type="button">Recomeçar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDOS -->
+  <section id="estudos" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">04 · Estudos &amp; pautas</p>
+        <h2>Perguntas que viram conteúdo</h2>
+        <p>As primeiras pautas do Nerd na Voz — uma para cada pilar, e duas para o cinema. Filtre pelo seu interesse e abra a pauta para ver o que cada estudo investiga.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar estudos por área">
+        <button class="filter" type="button" data-filter="todas" aria-pressed="true">Todas</button>
+        <button class="filter" type="button" data-filter="ciencia" aria-pressed="false">Ciência &amp; mente</button>
+        <button class="filter" type="button" data-filter="cultura" aria-pressed="false">História, cultura &amp; fé</button>
+        <button class="filter" type="button" data-filter="pratica" aria-pressed="false">Voz em prática</button>
+        <button class="filter" type="button" data-filter="cinema" aria-pressed="false">Cinema &amp; voz</button>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- CINEMA -->
+  <section class="cinema" id="cinema">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">05 · Cinema &amp; música</p>
+        <h2>O cinema, ouvido pela voz</h2>
+        <p>Não é cultura pop em geral — é nerdice vocal aplicada ao filme. <strong>O recorte é sempre a voz:</strong> quem dubla, quem interpreta, o que se canta e como a trilha usa a voz humana para contar a história.</p>
+      </div>
+      <div class="cinema-rows">
+        <div class="crow">
+          <div class="cn">a.</div>
+          <h3><em>Dublagem</em> como interpretação</h3>
+          <div class="cbody">
+            <p>Dublar não é “trocar a voz”: é <strong>recriar uma atuação</strong> em outra língua, respeitando respiração, ritmo, intenção e até o movimento da boca em cena. A gente estuda as escolhas vocais por trás dos personagens que você conhece pela voz brasileira.</p>
+            <p class="ex">temas: sincronia labial · casting de voz · adaptação de texto · voz de personagem</p>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cn">b.</div>
+          <h3>A <em>interpretação</em> vocal em cena</h3>
+          <div class="cbody">
+            <p>Um sussurro, uma voz que quebra, um silêncio antes da fala: <strong>o ator também atua com a garganta</strong>. Analisamos como timbre, andamento e dinâmica vocal constroem personagem — e o que cantores e falantes podem aprender com isso.</p>
+            <p class="ex">temas: prosódia · intenção · respiração em cena · voz e emoção</p>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cn">c.</div>
+          <h3><em>Canções</em> dentro do filme</h3>
+          <div class="cbody">
+            <p>Quando um personagem canta, a música vira narrativa: revela desejo, marca virada, fixa um tema na memória. Estudamos <strong>como essas canções são escritas para aquela voz</strong> — tessitura, arranjo e o momento exato de entrar.</p>
+            <p class="ex">temas: canção-tema · números musicais · voz do personagem cantando</p>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="cn">d.</div>
+          <h3>A voz na <em>trilha sonora</em></h3>
+          <div class="cbody">
+            <p>Coros, vocalises, cantos em línguas inventadas ou ancestrais: a trilha usa a voz como instrumento e como símbolo. É onde <strong>antropologia, história e cinema se encontram</strong> — um canto pode anunciar um povo, uma perda ou uma coroação antes de qualquer diálogo.</p>
+            <p class="ex">temas: coro na trilha · leitmotiv vocal · cantos tradicionais no cinema</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULAS -->
+  <section class="aulas" id="aulas">
+    <div class="wrap aulas-grid">
+      <div>
+        <p class="sec-tag">06 · Aulas</p>
+        <h2>Estudar a voz é bom. <em>Treinar a sua</em> é melhor.</h2>
+        <p class="lead">O conteúdo do Nerd na Voz nasce da prática: Josiel Soares é cantor, professor de canto particular e diretor musical do ministério @dons_emlouvor. Na aula, todo esse estudo vira treino feito para a sua voz — falada, cantada, ou as duas.</p>
+        <ul>
+          <li>Aulas particulares <strong>&nbsp;online e presenciais</strong></li>
+          <li>Diagnóstico de extensão, registros, timbre e hábitos vocais</li>
+          <li>Repertório e objetivos do seu mundo: louvor, palco, fala pública</li>
+          <li>Plano de treino entre uma aula e outra, sem exercício genérico</li>
+        </ul>
+        <a class="btn btn-coral" href="https://www.instagram.com/jozielvoz/" target="_blank" rel="noopener">Chamar no direct · @jozielvoz</a>
+      </div>
+      <div class="profile-card" aria-label="Perfil do professor">
+        <div class="pc-tag"><span>Quem conduz</span><span>nerd na voz</span></div>
+        <div class="pc-name">Josiel Soares</div>
+        <p class="pc-role">Cantor, professor de canto e diretor musical — curioso por tudo que a voz revela.</p>
+        <div class="pc-row"><b>Ensina</b><span>Voz cantada e falada</span></div>
+        <div class="pc-row"><b>Dirige</b><span>@dons_emlouvor</span></div>
+        <div class="pc-row"><b>Formato</b><span>Online + presencial</span></div>
+        <div class="pc-row"><b>Contato</b><span class="teal">@jozielvoz</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">07 · Perguntas frequentes</p>
+        <h2>Antes de mergulhar</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Preciso ser cantor para acompanhar o Nerd na Voz?</summary>
+          <p class="ans">Não. Metade do projeto é sobre a voz falada e sobre entender a música — ciência, história, psicologia, cinema. Se você fala, ouve e tem curiosidade, já tem o equipamento necessário.</p>
+        </details>
+        <details>
+          <summary>Teologia musical é só para quem canta na igreja?</summary>
+          <p class="ans">É um pilar pensado a partir da fé cristã e do louvor — hinologia, liturgia, o papel do canto na comunidade. Quem canta na igreja vai se reconhecer; quem estuda música e religião também encontra material sério aqui.</p>
+        </details>
+        <details>
+          <summary>Vocês falam de filmes e séries em geral?</summary>
+          <p class="ans">Não em geral. O cinema entra sempre pelo ouvido: dublagem, interpretação vocal, canções em filmes e a voz nas trilhas sonoras. Se não envolve voz, não é pauta do Nerd na Voz.</p>
+        </details>
+        <details>
+          <summary>Como funcionam as aulas com o Josiel?</summary>
+          <p class="ans">São aulas particulares, online ou presenciais, combinadas pelo direct do @jozielvoz. Chame por lá para saber horários, formato e como funciona a primeira aula.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <div class="final">
+    <div class="wrap">
+      <h2>Sua voz tem <em>história</em>.<br>Vamos estudá-la?</h2>
+      <p>Explore os pilares, meça sua extensão no laboratório e acompanhe os estudos. A curiosidade é o primeiro exercício.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral" href="#pilares">Explorar os pilares</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/jozielvoz/" target="_blank" rel="noopener">Seguir @jozielvoz</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><strong>nerd na voz</strong> · ciência, história, fé e cinema — pela voz, com Josiel Soares</span>
+    <span class="mono">nerdnavoz.com · conceito apresentado em 29/12/2026, domínio livre na verificação do dia</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* marquee */
+  var words = ["Ciência musical","Musicologia","Teologia musical","Antropologia vocal","História da voz","Psicologia musical","Voz falada","Voz cantada","Dublagem","Trilha sonora","Hinologia","Acústica"];
+  var half = words.map(function(w){return "<span>"+w+"</span><span class='dot'>✦</span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML = half + half;
+
+  /* ---------- pilares ---------- */
+  var PILARES = [
+    {n:"01", name:"Ciência musical", short:"acústica, corpo e percepção",
+     question:"O que acontece, fisicamente, quando uma voz emociona?",
+     desc:"A base mensurável de tudo: como o som nasce nas pregas vocais, ganha cor nas cavidades de ressonância e é percebido pelo ouvido e pelo cérebro. É o pilar que troca achismo por mecanismo.",
+     perguntas:["Por que certos intervalos soam tensos e outros, repousantes?","O que muda na garganta na passagem de registro?","Como o vibrato é produzido — e por que ele nos comove?"],
+     temas:["acústica","fisiologia vocal","ressonância","percepção auditiva"]},
+    {n:"02", name:"Musicologia", short:"repertório, análise e cânone",
+     question:"Quem decidiu que essa música é “a certa” — e por quê?",
+     desc:"O estudo da música como obra e como documento: análise de repertórios, notação, gêneros e das escolhas que formaram o que hoje chamamos de tradição. Ler uma partitura é ler uma época.",
+     perguntas:["Como uma canção atravessa séculos e continua viva?","O que a notação musical guarda — e o que ela apaga?","Como analisar uma melodia além do “gostei / não gostei”?"],
+     temas:["análise musical","repertório","notação","gêneros e formas"]},
+    {n:"03", name:"Teologia musical", short:"fé, liturgia e louvor",
+     question:"Por que a fé, desde sempre, se expressa cantando?",
+     desc:"A música dentro da vida espiritual: os salmos cantados, a hinologia, a liturgia e o louvor contemporâneo. Um olhar sério sobre o que o canto faz na comunidade que crê — e o que ele revela sobre ela.",
+     perguntas:["O que os salmos ensinam sobre cantar a fé?","Como um hino carrega doutrina na melodia?","Qual o papel de quem dirige o louvor da congregação?"],
+     temas:["hinologia","liturgia","louvor","música e espiritualidade"]},
+    {n:"04", name:"Antropologia vocal e musical", short:"a voz dos povos e das culturas",
+     question:"O que o canto de um povo conta sobre quem ele é?",
+     desc:"Cantos de trabalho, de lamento, de celebração e de passagem: a voz como identidade coletiva. Este pilar escuta como cada cultura canta — e o que se perde quando uma tradição oral silencia.",
+     perguntas:["Por que povos diferentes cantam de jeitos tão diferentes?","Como uma tradição oral se transmite sem partitura?","O que um canto de lamento faz por uma comunidade?"],
+     temas:["tradição oral","identidade cultural","rituais cantados","etnomusicologia"]},
+    {n:"05", name:"História", short:"da catedral ao microfone",
+     question:"Como a voz humana mudou ao longo dos séculos?",
+     desc:"Do canto gregoriano às grandes salas, da invenção da gravação ao microfone que permitiu cantar baixinho para milhões: a história de como tecnologia, arquitetura e gosto moldaram o jeito de cantar e de falar em público.",
+     perguntas:["Como se cantava antes de existir gravação?","O que o microfone mudou na técnica e na intimidade do canto?","Por que cada época tem um timbre “ideal” de voz?"],
+     temas:["história da música","gravação","microfone","estilos vocais de época"]},
+    {n:"06", name:"Psicologia musical", short:"mente, emoção e memória",
+     question:"Por que uma música arrepia — e outra passa despercebida?",
+     desc:"A ponte entre som e sentimento: expectativa e surpresa, memória afetiva, arrepio musical, ansiedade de performance e a estranheza de ouvir a própria voz gravada. A mente como parte do instrumento.",
+     perguntas:["O que acontece no cérebro no momento do arrepio?","Por que nossa voz gravada soa tão estranha para nós?","Como lidar com o medo de cantar em público?"],
+     temas:["emoção musical","memória","performance","percepção de si"]},
+    {n:"07", name:"Técnicas vocais", short:"voz falada e voz cantada",
+     question:"Como usar a voz com liberdade — falando e cantando?",
+     desc:"O pilar da prática: respiração, apoio, registros, dicção, projeção e saúde vocal. Técnica para o cantor que quer agudo sem gritar e para o falante que quer ser ouvido sem se esgotar.",
+     perguntas:["Como projetar a voz falada sem forçar a garganta?","Qual a diferença entre extensão, tessitura e classificação vocal?","Como aquecer e cuidar da voz no dia a dia?"],
+     temas:["voz falada","voz cantada","saúde vocal","interpretação"]},
+    {n:"08", name:"Cinema e música", short:"a voz dentro do filme",
+     question:"O que a voz faz por uma história contada na tela?",
+     desc:"Nada de cultura pop em geral: aqui o cinema é ouvido pela voz. Dublagem como interpretação, canções que narram, trilhas que usam coro e canto como símbolo. Nerdice vocal aplicada à sétima arte.",
+     perguntas:["Como um dublador recria uma atuação em outra língua?","Por que uma canção em cena fixa um personagem na memória?","Quando a trilha canta sem letra, o que ela está dizendo?"],
+     temas:["dublagem","interpretação","canções em filmes","trilha sonora"]}
+  ];
+  var pilarList = document.getElementById("pilarList");
+  var pilarPanel = document.getElementById("pilarPanel");
+  function showPilar(p, btn){
+    pilarList.querySelectorAll(".pilar").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    if(btn) btn.setAttribute("aria-pressed","true");
+    pilarPanel.innerHTML =
+      "<p class='pp-tag'>Pilar " + p.n + " de 08</p><h3>" + p.name + "</h3>" +
+      "<p class='question'>“" + p.question + "”</p><p>" + p.desc + "</p>" +
+      "<h4>Perguntas que fazemos</h4><ul>" +
+      p.perguntas.map(function(q){ return "<li><span>" + q + "</span></li>"; }).join("") +
+      "</ul><h4>Temas</h4><div class='tags'>" +
+      p.temas.map(function(t){ return "<span class='tag'>" + t + "</span>"; }).join("") + "</div>";
+  }
+  PILARES.forEach(function(p, i){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pilar";
+    btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    btn.innerHTML = "<span class='n'>" + p.n + "</span><span><b>" + p.name + "</b><small>" + p.short + "</small></span><span class='arrow' aria-hidden='true'>→</span>";
+    btn.addEventListener("click", function(){ showPilar(p, btn); });
+    pilarList.appendChild(btn);
+    if(i === 0) showPilar(p, btn);
+  });
+
+  /* ---------- laboratório: extensão ---------- */
+  var NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  var SOLF  = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+  var START = 48, END = 84; /* C3..C6 em MIDI */
+  var keysEl = document.getElementById("keys");
+  var resultEl = document.getElementById("result");
+  var hintEl = document.getElementById("modeHint");
+  var picks = [];
+  var mode = "cantada";
+  var audioCtx = null;
+
+  var HINTS = {
+    cantada: "Modo cantada: cante junto com as notas. Marque primeiro o grave mais limpo que você alcança e depois o agudo confortável — falsete vale, grito não.",
+    falada: "Modo falada: fale sobre as notas, sem cantar — como quem diz uma frase. Marque a nota mais grave e a mais aguda da sua fala natural e projetada. A faixa da fala é bem menor que a do canto, e é nela que mora a sua presença."
+  };
+
+  function noteName(midi){ return NAMES[midi % 12] + (Math.floor(midi/12) - 1); }
+  function solfName(midi){ return SOLF[midi % 12] + (Math.floor(midi/12) - 1); }
+  function isBlack(midi){ return NAMES[midi % 12].indexOf("#") > -1; }
+
+  function play(midi){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var freq = 440 * Math.pow(2, (midi - 69) / 12);
+      var t = audioCtx.currentTime;
+      var gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      [ "sine", "triangle" ].forEach(function(type, i){
+        var osc = audioCtx.createOscillator();
+        osc.type = type; osc.frequency.value = freq * (i === 1 ? 2 : 1);
+        var g2 = audioCtx.createGain(); g2.gain.value = i === 1 ? 0.25 : 1;
+        osc.connect(g2); g2.connect(gain);
+        osc.start(t); osc.stop(t + 1.15);
+      });
+      gain.connect(audioCtx.destination);
+    }catch(e){ /* sem áudio, a ferramenta continua visual */ }
+  }
+
+  function region(mid){
+    if(mid < 53) return "Grave";
+    if(mid < 57) return "Médio-grave";
+    if(mid < 61) return "Médio";
+    if(mid < 65) return "Médio-agudo";
+    return "Agudo";
+  }
+  function leitura(semis){
+    if(mode === "falada"){
+      if(semis <= 5) return "Uma faixa de fala estreita tende a soar monótona. Trabalhar entonação — subir e descer dentro da fala — devolve vida e autoridade ao que você diz.";
+      if(semis <= 10) return "Uma faixa de fala saudável e expressiva. É dentro dela que moram a ênfase, a pergunta e a pausa que prende quem ouve.";
+      return "Uma faixa de fala ampla, de quem usa a voz com expressividade. O cuidado aqui é não viver nos extremos: presença mora no meio da faixa.";
+    }
+    if(semis < 12) return "Menos de uma oitava confortável: um ponto de partida comum e totalmente treinável. Técnica de registro costuma destravar notas que hoje parecem impossíveis.";
+    if(semis < 19) return "Entre uma oitava e uma oitava e meia: faixa em que vive a maioria dos repertórios. O próximo passo é tessitura — cantar bem dentro da extensão, não só alcançá-la.";
+    if(semis < 24) return "Perto de duas oitavas: extensão generosa. O trabalho agora é homogeneidade — fazer grave e agudo soarem como a mesma voz.";
+    return "Duas oitavas ou mais: extensão ampla. Com esse alcance, o diferencial passa a ser interpretação e controle dinâmico em cada região.";
+  }
+
+  function render(){
+    hintEl.textContent = HINTS[mode];
+    keysEl.querySelectorAll(".key").forEach(function(btn){
+      var midi = +btn.dataset.midi;
+      btn.classList.remove("in-range","endpoint");
+      if(picks.length === 1 && midi === picks[0]) btn.classList.add("endpoint");
+      if(picks.length === 2){
+        var lo = Math.min(picks[0], picks[1]), hi = Math.max(picks[0], picks[1]);
+        if(midi === lo || midi === hi) btn.classList.add("endpoint");
+        else if(midi > lo && midi < hi) btn.classList.add("in-range");
+      }
+    });
+    if(picks.length === 0){
+      resultEl.innerHTML = "<p class='r-empty'>Toque em duas notas — primeiro o seu grave, depois o seu agudo — e o resultado aparece aqui.</p>";
+      return;
+    }
+    if(picks.length === 1){
+      resultEl.innerHTML = "<p class='r-empty'>Grave marcado: <strong style='color:var(--mustard)'>" + noteName(picks[0]) + " (" + solfName(picks[0]) + ")</strong>. Agora suba e toque no seu agudo confortável.</p>";
+      return;
+    }
+    var lo = Math.min(picks[0], picks[1]), hi = Math.max(picks[0], picks[1]);
+    var semis = hi - lo, oct = (semis / 12).toFixed(1).replace(".", ",");
+    var left = ((lo - START) / (END - START) * 100).toFixed(1);
+    var width = Math.max(semis / (END - START) * 100, 1.5).toFixed(1);
+    resultEl.innerHTML =
+      "<div class='result-grid'>" +
+        "<div class='cell'><b>" + (mode === "falada" ? "Faixa da sua fala" : "Sua extensão") + "</b><span>" + noteName(lo) + " → " + noteName(hi) + "</span></div>" +
+        "<div class='cell'><b>Alcance</b><span>" + semis + " semitons</span></div>" +
+        "<div class='cell'><b>Em oitavas</b><span>" + oct + "</span></div>" +
+        "<div class='cell'><b>Região predominante</b><span>" + region((lo+hi)/2) + "</span></div>" +
+      "</div>" +
+      "<div class='range-bar'><div class='rb-head'><span>C3</span><span>sua faixa no teclado</span><span>C6</span></div>" +
+      "<div class='rb-track'><div class='rb-fill' style='left:" + left + "%;width:" + width + "%'></div></div></div>" +
+      "<p class='r-empty' style='margin-top:16px'>" + leitura(semis) + "</p>";
+  }
+
+  for(var m = START; m <= END; m++){
+    (function(midi){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key" + (isBlack(midi) ? " black" : "");
+      btn.dataset.midi = midi;
+      btn.innerHTML = noteName(midi) + "<small>" + solfName(midi) + "</small>";
+      btn.setAttribute("aria-label", "Nota " + solfName(midi) + " (" + noteName(midi) + ")");
+      btn.addEventListener("click", function(){
+        play(midi);
+        if(picks.length >= 2) picks = [midi];
+        else if(picks.length === 1 && picks[0] === midi) picks = [];
+        else picks.push(midi);
+        render();
+      });
+      keysEl.appendChild(btn);
+    })(m);
+  }
+  document.querySelectorAll(".mode").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".mode").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      mode = btn.dataset.mode;
+      picks = [];
+      render();
+    });
+  });
+  document.getElementById("resetRange").addEventListener("click", function(){ picks = []; render(); });
+  render();
+
+  /* ---------- estudos ---------- */
+  var ESTUDOS = [
+    {cat:"ciencia", catLabel:"Ciência musical", cls:"p-navy", big:"O registro que vira",
+     title:"O que acontece na garganta quando a voz muda de registro?",
+     desc:"A famosa “quebra” entre voz de peito e falsete tem explicação física — e, entendendo o mecanismo, dá para atravessá-la sem tropeçar.",
+     more:"Na pauta: pregas vocais, ressonância, voz mista e por que a passagem é um lugar de ajuste, não de força."},
+    {cat:"ciencia", catLabel:"Psicologia musical", cls:"p-plum", big:"Minha voz é essa?",
+     title:"Por que sua voz gravada soa tão estranha?",
+     desc:"Você ouve a própria voz por dois caminhos ao mesmo tempo — pelo ar e pelos ossos do crânio. A gravação só devolve um deles. A psicologia explica o estranhamento.",
+     more:"Na pauta: condução óssea, identidade vocal e como se acostumar a ouvir a si mesmo sem se julgar."},
+    {cat:"cultura", catLabel:"Musicologia", cls:"p-slate", big:"A escala “certa”",
+     title:"Quem decidiu que essa escala soa certa?",
+     desc:"O que chamamos de afinação natural é, em parte, costume histórico. Um passeio pelos sistemas de afinação e pelo que eles revelam sobre cada época.",
+     more:"Na pauta: temperamento igual, afinações históricas e por que um coro antigo soaria “desafinado” aos nossos ouvidos."},
+    {cat:"cultura", catLabel:"Antropologia vocal", cls:"p-teal", big:"O canto de um povo",
+     title:"Cantos que guardam um povo inteiro",
+     desc:"Trabalho, lamento, celebração, passagem: antes da escrita, a memória de uma comunidade morava no canto. O que essas tradições ensinam sobre a voz coletiva.",
+     more:"Na pauta: tradição oral, função social do canto e o que se perde quando uma língua deixa de ser cantada."},
+    {cat:"cultura", catLabel:"História", cls:"p-mustard", big:"Antes do microfone",
+     title:"Da catedral ao microfone: a voz que mudou de tamanho",
+     desc:"Sem amplificação, cantar era projetar para o fundo da sala. Com o microfone, nasceu o canto íntimo, quase sussurrado. A tecnologia reescreveu a técnica.",
+     more:"Na pauta: arquitetura e projeção, a era da gravação e o nascimento de um novo ideal de timbre."},
+    {cat:"cultura", catLabel:"Teologia musical", cls:"p-coral", big:"Cantar a fé",
+     title:"Por que cantamos na fé? Salmos, hinos e louvor",
+     desc:"A Bíblia está cheia de música — e a igreja, desde sempre, canta o que crê. Um estudo sobre hinologia, liturgia e o papel de quem conduz o canto da congregação.",
+     more:"Na pauta: os salmos como cancioneiro, hinos que ensinam doutrina e a tensão saudável entre tradição e louvor contemporâneo."},
+    {cat:"pratica", catLabel:"Técnica · voz falada", cls:"p-teal", big:"Falar sem cansar",
+     title:"Voz falada também se treina",
+     desc:"Professor, pregador, locutor, dublador: quem fala profissionalmente usa um instrumento — e instrumento se afina. Projeção, dicção e resistência sem rouquidão no fim do dia.",
+     more:"Na pauta: apoio na fala, articulação, ritmo e pausa — e os hábitos que silenciosamente machucam a voz."},
+    {cat:"pratica", catLabel:"Técnica · voz cantada", cls:"p-coral", big:"Agudo sem gritar",
+     title:"O agudo potente é técnica, não força",
+     desc:"Aquela nota brilhante e cheia tem mecanismo: apoio, ressonância e vogal bem escolhida. O que muda quando o agudo sai limpo — e os sinais de que virou grito.",
+     more:"Na pauta: belting com segurança, passagem de registro e a progressão de treino para quem canta no louvor ou no palco."},
+    {cat:"cinema", catLabel:"Cinema · dublagem", cls:"p-navy", big:"A voz do personagem",
+     title:"Dublagem é interpretação, não substituição",
+     desc:"Recriar uma atuação em outra língua exige respiração, ritmo, intenção e sincronia com a boca em cena. Os bastidores vocais dos personagens que você conhece pela voz brasileira.",
+     more:"Na pauta: casting de voz, adaptação de texto, sincronia labial e como um dublador constrói um personagem só com a garganta."},
+    {cat:"cinema", catLabel:"Cinema · trilha sonora", cls:"p-plum", big:"A trilha que canta",
+     title:"Quando a trilha canta sem letra",
+     desc:"Coros, vocalises e cantos ancestrais na trilha sonora contam história antes do diálogo: anunciam um povo, uma perda, uma coroação. Antropologia e cinema se encontram no ouvido.",
+     more:"Na pauta: leitmotiv vocal, coro como símbolo e por que certos cantos de filme arrepiam mesmo sem entendermos a língua."}
+  ];
+  var cardsEl = document.getElementById("cards");
+  ESTUDOS.forEach(function(a){
+    var card = document.createElement("article");
+    card.className = "card";
+    card.dataset.cat = a.cat;
+    card.innerHTML =
+      "<div class='poster " + a.cls + "'><span class='cat'>" + a.catLabel + "</span><span class='big'>" + a.big + "</span></div>" +
+      "<div class='card-body'><h3>" + a.title + "</h3><p>" + a.desc + "</p>" +
+      "<p class='more'>" + a.more + "</p>" +
+      "<div class='card-foot'><span class='meta'>Estudo em preparação</span>" +
+      "<button class='pauta-btn' type='button' aria-expanded='false'>Ver a pauta +</button></div></div>";
+    var btn = card.querySelector(".pauta-btn");
+    btn.addEventListener("click", function(){
+      var open = card.classList.toggle("open");
+      btn.textContent = open ? "Fechar a pauta –" : "Ver a pauta +";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    cardsEl.appendChild(card);
+  });
+  document.querySelectorAll(".filter").forEach(function(f){
+    f.addEventListener("click", function(){
+      document.querySelectorAll(".filter").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      f.setAttribute("aria-pressed","true");
+      var v = f.dataset.filter;
+      cardsEl.querySelectorAll(".card").forEach(function(c){
+        c.hidden = !(v === "todas" || c.dataset.cat === v);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
