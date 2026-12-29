@@ -104,9 +104,20 @@ h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:2.2rem 1.6rem;text-align:center;color:var(--muted);background:var(--surface)}
 article .body{font-size:1.08rem}article .body img{max-width:100%;height:auto;border-radius:10px}
 blockquote{border-left:4px solid var(--coral);margin:1.4rem 0;padding:.2rem 0 .2rem 1rem;color:var(--muted)}
-.bio-foto{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);display:block;margin:0 auto 1rem}.bio-topo{text-align:center}.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
+.bio-foto{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);display:block;margin:0 auto 1rem}.bio-topo{text-align:center}.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a svg{width:26px;height:26px;flex:none;color:var(--coral)}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
 footer.site{border-top:1px solid var(--line);color:var(--muted);padding:1.6rem 1.25rem;text-align:center;font-size:.92rem}
 `;
+
+
+const ICONES = {
+  aulas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-2C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.41 19c1.71.46 8.59.46 8.59.46s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="m9.75 15.02 5.75-3.27-5.75-3.27z" fill="currentColor" stroke="none"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+};
 
 function layout({ title, description, body }) {
   return `<!doctype html>
@@ -244,25 +255,40 @@ ${p.html}
 
   // /bio — página de links para Instagram e TikTok.
   const bioLinks = [
-    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/nerdnavoz_'],
-    ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/'],
-    ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog'],
-    ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_'],
-    ['TikTok @jozielvoz', 'Vídeos curtos', 'https://www.tiktok.com/@jozielvoz'],
-    ['YouTube @nerdnavoz', 'Vídeos longos', 'https://www.youtube.com/@nerdnavoz'],
-    ['Facebook @nerdnavoz', 'Página oficial', 'https://www.facebook.com/nerdnavoz'],
+    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/nerdnavoz_', 'aulas'],
+    ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/', 'site'],
+    ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog', 'blog'],
+    ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_', 'instagram'],
+    ['TikTok @jozielvoz', 'Vídeos curtos', 'https://www.tiktok.com/@jozielvoz', 'tiktok'],
+    ['YouTube @nerdnavoz', 'Vídeos longos', 'https://www.youtube.com/@nerdnavoz', 'youtube'],
+    ['Facebook @nerdnavoz', 'Página oficial', 'https://www.facebook.com/nerdnavoz', 'facebook'],
   ];
   await mkdir(path.join(dist, 'bio'), { recursive: true });
-  await writeFile(path.join(dist, 'bio', 'index.html'), layout({
-    title: 'Links',
-    description: 'Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.',
-    body: `<div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
-<h1>A voz, estudada por todos os lados</h1>
-<p>Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
+  await writeFile(path.join(dist, 'bio', 'index.html'), `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Josiel Soares · Nerd na Voz</title>
+<meta name="description" content="Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,900&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>${CSS}main{max-width:560px;padding-top:3rem}</style>
+</head>
+<body>
+<main>
+<div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
+<h1 style="text-align:center">A voz, estudada por todos os lados</h1>
+<p style="text-align:center">Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
 <div class="bio-links">
-${bioLinks.map(([nome, desc, url]) => `  <a href="${url}" rel="noopener">${nome}<span>${desc}</span></a>`).join('\n')}
-</div>`,
-  }));
+${bioLinks.map(([nome, desc, url, icone]) => `  <a href="${url}" rel="noopener">${ICONES[icone] || ''}<span style="display:block"><strong>${nome}</strong><span>${desc}</span></span></a>`).join('\n')}
+</div>
+</main>
+</body>
+</html>
+`);
 
   // Painel e uploads.
   await cp(path.join(root, 'admin'), path.join(dist, 'admin'), { recursive: true });
