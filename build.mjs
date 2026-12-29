@@ -143,11 +143,13 @@ function layout({ title, description, body }) {
 <body>
 <header class="site">
   <a class="brand" href="/"><img src="/assets/logo-canario.png" alt="" width="46" height="40" style="vertical-align:middle;margin-right:.5rem">Nerd na Voz</a>
-  <nav aria-label="Principal">
+  <nav aria-label="Menu principal">
     <a href="/">Início</a>
     <a href="/blog">Blog</a>
+    <a href="/#pilares">Pilares</a>
     <a href="/#aulas">Aulas</a>
-    <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/contato">Contato</a>
   </nav>
 </header>
 <main>
