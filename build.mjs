@@ -104,7 +104,7 @@ h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:2.2rem 1.6rem;text-align:center;color:var(--muted);background:var(--surface)}
 article .body{font-size:1.08rem}article .body img{max-width:100%;height:auto;border-radius:10px}
 blockquote{border-left:4px solid var(--coral);margin:1.4rem 0;padding:.2rem 0 .2rem 1rem;color:var(--muted)}
-.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
+.bio-foto{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);display:block;margin:0 auto 1rem}.bio-topo{text-align:center}.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
 footer.site{border-top:1px solid var(--line);color:var(--muted);padding:1.6rem 1.25rem;text-align:center;font-size:.92rem}
 `;
 
@@ -244,6 +244,7 @@ ${p.html}
 
   // /bio — página de links para Instagram e TikTok.
   const bioLinks = [
+    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/jozielvoz'],
     ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/'],
     ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog'],
     ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_'],
@@ -255,7 +256,7 @@ ${p.html}
   await writeFile(path.join(dist, 'bio', 'index.html'), layout({
     title: 'Links',
     description: 'Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.',
-    body: `<p class="kicker">Josiel Soares · Nerd na Voz</p>
+    body: `<div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
 <h1>A voz, estudada por todos os lados</h1>
 <p>Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
 <div class="bio-links">
