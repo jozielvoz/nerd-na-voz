@@ -129,13 +129,13 @@ function layout({ title, description, body }) {
     <a href="/">Início</a>
     <a href="/blog">Blog</a>
     <a href="/#aulas">Aulas</a>
-    <a href="https://www.instagram.com/jozielvoz" rel="noopener">@jozielvoz</a>
+    <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>
   </nav>
 </header>
 <main>
 ${body}
 </main>
-<footer class="site">Nerd na Voz · nerdnavoz.com · <a href="https://www.instagram.com/jozielvoz" rel="noopener">@jozielvoz</a></footer>
+<footer class="site">Nerd na Voz · nerdnavoz.com · <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a></footer>
 </body>
 </html>
 `;
@@ -236,7 +236,7 @@ ${p.summary ? `<p><strong>${esc(p.summary)}</strong></p>` : ''}
 ${p.html}
 </div>
 <hr>
-<p><a href="/blog">← Todos os artigos</a> · Aulas de canto com Josiel: <a href="https://www.instagram.com/jozielvoz" rel="noopener">@jozielvoz</a></p>
+<p><a href="/blog">← Todos os artigos</a> · Aulas de canto com Josiel: <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a></p>
 </article>`,
     }));
   }
@@ -244,7 +244,7 @@ ${p.html}
 
   // /bio — página de links para Instagram e TikTok.
   const bioLinks = [
-    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/jozielvoz'],
+    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/nerdnavoz_'],
     ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/'],
     ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog'],
     ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_'],
