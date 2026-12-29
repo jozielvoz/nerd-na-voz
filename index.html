@@ -232,17 +232,16 @@ header.nav{
 }
 .mode[aria-pressed="true"]{background:var(--mustard);border-color:var(--mustard);color:#241a02}
 .mode-hint{color:var(--panel-muted);font-size:.95rem;margin:10px 0 20px;max-width:46em}
-.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:6px 0 22px}
-.key{
-  min-height:58px;border:2px solid #000;border-radius:6px;cursor:pointer;
-  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem;
-  background:#f4f7fa;color:#10233b;transition:transform .1s,background .1s;padding:6px 2px;
-}
-.key small{display:block;font-size:.62rem;font-weight:500;opacity:.65}
-.key.black{background:#1d3557;color:#c8d8ea;border-color:#33527d}
-.key:hover{transform:translateY(-2px)}
-.key.in-range{background:#7fd1c8;color:#05302c}
-.key.endpoint{background:var(--coral);color:#fff}
+.keys{overflow-x:auto;margin:6px 0 22px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.piano{position:relative;display:flex;min-width:780px;height:210px;background:#0a1524;border:3px solid #000;border-radius:10px;padding:10px 10px 12px;box-sizing:border-box}
+.key{position:relative;flex:1 1 0;height:100%;border:1px solid #b9c4cf;border-radius:0 0 6px 6px;cursor:pointer;background:linear-gradient(180deg,#ffffff,#e8edf2);color:#10233b;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.72rem;padding:0 0 8px;display:flex;align-items:flex-end;justify-content:center}
+.key small{display:none}
+.key.black{position:absolute;top:10px;height:58%;width:34px;margin-left:-17px;z-index:2;background:linear-gradient(180deg,#2b3a4d,#050b14);color:#c8d8ea;border-color:#000;border-radius:0 0 5px 5px;box-shadow:0 6px 8px rgba(0,0,0,.45);align-items:flex-end;padding-bottom:6px;font-size:.6rem}
+.key:active{transform:translateY(2px)}
+.key.in-range{background:linear-gradient(180deg,#bfe6fb,#7cc7ef)}
+.key.black.in-range{background:linear-gradient(180deg,#2f7fb8,#123f5e)}
+.key.endpoint{background:linear-gradient(180deg,#ffe29a,#ffc94d);color:#10233b}
+.key.black.endpoint{background:linear-gradient(180deg,#ffd76e,#e9a90c);color:#10233b}
 .result{border:2px dashed var(--panel-line);padding:24px;background:var(--panel2)}
 .result .r-empty{color:var(--panel-muted)}
 .result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -651,14 +650,19 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
       var t = audioCtx.currentTime;
       var gain = audioCtx.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
-      [ "sine", "triangle" ].forEach(function(type, i){
+      gain.gain.exponentialRampToValueAtTime(0.5, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+      var filtro = audioCtx.createBiquadFilter();
+      filtro.type = "lowpass"; filtro.frequency.value = Math.min(5200, freq * 9);
+      filtro.connect(gain);
+      [[1,1],[2,0.42],[3,0.18],[4,0.08],[5,0.035]].forEach(function(par){
         var osc = audioCtx.createOscillator();
-        osc.type = type; osc.frequency.value = freq * (i === 1 ? 2 : 1);
-        var g2 = audioCtx.createGain(); g2.gain.value = i === 1 ? 0.25 : 1;
-        osc.connect(g2); g2.connect(gain);
-        osc.start(t); osc.stop(t + 1.15);
+        osc.type = "sine"; osc.frequency.value = freq * par[0];
+        var g2 = audioCtx.createGain();
+        g2.gain.setValueAtTime(par[1], t);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 / par[0]);
+        osc.connect(g2); g2.connect(filtro);
+        osc.start(t); osc.stop(t + 2.45);
       });
       gain.connect(audioCtx.destination);
     }catch(e){ /* sem áudio, a ferramenta continua visual */ }
@@ -719,13 +723,19 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
       "<p class='r-empty' style='margin-top:16px'>" + leitura(semis) + "</p>";
   }
 
+  var piano = document.createElement("div");
+  piano.className = "piano";
+  keysEl.appendChild(piano);
+  var whiteCount = 0;
+  for(var m = START; m <= END; m++) if(!isBlack(m)) whiteCount++;
+  var whiteIndex = 0;
   for(var m = START; m <= END; m++){
     (function(midi){
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "key" + (isBlack(midi) ? " black" : "");
       btn.dataset.midi = midi;
-      btn.innerHTML = noteName(midi) + "<small>" + solfName(midi) + "</small>";
+      btn.innerHTML = (midi % 12 === 0) ? noteName(midi) : "";
       btn.setAttribute("aria-label", "Nota " + solfName(midi) + " (" + noteName(midi) + ")");
       btn.addEventListener("click", function(){
         play(midi);
@@ -734,7 +744,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
         else picks.push(midi);
         render();
       });
-      keysEl.appendChild(btn);
+      if(isBlack(midi)){
+        btn.style.left = "calc(10px + (100% - 20px) * " + (whiteIndex / whiteCount) + ")";
+      } else {
+        whiteIndex++;
+      }
+      piano.appendChild(btn);
     })(m);
   }
   document.querySelectorAll(".mode").forEach(function(btn){
