@@ -255,7 +255,7 @@ ${p.html}
 
   // /bio — página de links para Instagram e TikTok.
   const bioLinks = [
-    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — fale comigo', 'https://www.instagram.com/nerdnavoz_', 'aulas'],
+    ['Aulas de canto com Josiel', 'Mentoria e aulas particulares — chamar no WhatsApp', 'https://wa.me/5511936194445?text=Ol%C3%A1%2C%20Josiel!%20Quero%20saber%20mais%20sobre%20as%20aulas%20de%20canto.', 'aulas'],
     ['YouTube @nerdnavoz', 'Vídeos longos', 'https://www.youtube.com/@nerdnavoz', 'youtube'],
     ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/', 'site'],
     ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog', 'blog'],
