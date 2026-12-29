@@ -1,10 +1,11 @@
-# Painel de publicação do Nerd na Voz (Decap CMS)
-# Login com a conta GitHub do Josiel. Ao publicar, o Decap faz commit
+# Painel de publicação do Nerd na Voz (Sveltia CMS)
+# Login com a conta GitHub do Josiel. Ao publicar, o painel faz commit
 # neste repositório e o Cloudflare Pages reconstrói o site sozinho.
 backend:
   name: github
   repo: jozielvoz/nerd-na-voz
   branch: main
+  auth_methods: [token]
 
 # Endereço público do site (usado nos links do painel)
 site_url: https://nerdnavoz.com
