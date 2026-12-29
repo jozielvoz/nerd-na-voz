@@ -464,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
         <h2>Qual é a sua extensão vocal?</h2>
         <p class="lead">Toque nas notas, acompanhe com a voz e marque os extremos que você alcança <strong>sem forçar</strong>. Veja o alcance em semitons, oitavas e região predominante.</p>
         <p class="mode-hint" id="modeHint"></p>
-        <div class="keys" id="keys" role="group" aria-label="Teclado de notas de Dó 3 a Dó 6"></div>
+        <div class="keys" id="keys" role="group" aria-label="Teclado de notas de Dó 2 a Dó 6"></div>
         <div class="result" id="result" aria-live="polite"></div>
         <div class="tool-foot">
           <p class="note">Extensão não é classificação vocal: tenor, soprano e afins dependem de timbre e tessitura, e isso só uma avaliação ao vivo confirma. Dor ou rouquidão ao usar a voz = pare e procure um profissional.</p>
@@ -625,7 +625,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   /* ---------- laboratório: extensão ---------- */
   var NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   var SOLF  = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
-  var START = 48, END = 84; /* C3..C6 em MIDI */
+  var START = 36, END = 84; /* C2..C6 em MIDI */
   var keysEl = document.getElementById("keys");
   var resultEl = document.getElementById("result");
   var hintEl = document.getElementById("modeHint");
@@ -718,7 +718,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
         "<div class='cell'><b>Em oitavas</b><span>" + oct + "</span></div>" +
         "<div class='cell'><b>Região predominante</b><span>" + region((lo+hi)/2) + "</span></div>" +
       "</div>" +
-      "<div class='range-bar'><div class='rb-head'><span>C3</span><span>sua faixa no teclado</span><span>C6</span></div>" +
+      "<div class='range-bar'><div class='rb-head'><span>C2</span><span>sua faixa no teclado</span><span>C6</span></div>" +
       "<div class='rb-track'><div class='rb-fill' style='left:" + left + "%;width:" + width + "%'></div></div></div>" +
       "<p class='r-empty' style='margin-top:16px'>" + leitura(semis) + "</p>";
   }
