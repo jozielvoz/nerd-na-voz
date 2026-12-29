@@ -105,7 +105,7 @@ h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
 article .body{font-size:1.08rem}article .body img{max-width:100%;height:auto;border-radius:10px}
 blockquote{border-left:4px solid var(--coral);margin:1.4rem 0;padding:.2rem 0 .2rem 1rem;color:var(--muted)}
 .bio-foto{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);display:block;margin:0 auto 1rem}.bio-topo{text-align:center}.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a svg{width:26px;height:26px;flex:none;color:var(--coral)}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
-footer.site{border-top:1px solid var(--line);color:var(--muted);padding:1.6rem 1.25rem;text-align:center;font-size:.92rem}
+header.site{align-items:center}footer.site{border-top:1px solid var(--line);color:var(--muted);padding:1.6rem 1.25rem;text-align:center;font-size:.92rem}
 `;
 
 
@@ -126,6 +126,7 @@ function layout({ title, description, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <title>${esc(title)} · Nerd na Voz</title>
 <meta name="description" content="${esc(description || 'Nerd na Voz — nerdices musicais.')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +136,7 @@ function layout({ title, description, body }) {
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/">Nerd na Voz</a>
+  <a class="brand" href="/"><img src="/assets/logo-canario.png" alt="" width="46" height="40" style="vertical-align:middle;margin-right:.5rem">Nerd na Voz</a>
   <nav aria-label="Principal">
     <a href="/">Início</a>
     <a href="/blog">Blog</a>
@@ -270,6 +271,7 @@ ${p.html}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <title>Josiel Soares · Nerd na Voz</title>
 <meta name="description" content="Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
