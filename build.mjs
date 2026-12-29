@@ -280,7 +280,6 @@ ${p.html}
 <body>
 <main>
 <div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
-<h1 style="text-align:center">Nerdices musicais</h1>
 <p style="text-align:center">Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
 <div class="bio-links">
 ${bioLinks.map(([nome, desc, url, icone]) => `  <a href="${url}" rel="noopener">${ICONES[icone] || ''}<span style="display:block"><strong>${nome}</strong><span>${desc}</span></span></a>`).join('\n')}
