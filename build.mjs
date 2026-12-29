@@ -104,6 +104,7 @@ h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:2.2rem 1.6rem;text-align:center;color:var(--muted);background:var(--surface)}
 article .body{font-size:1.08rem}article .body img{max-width:100%;height:auto;border-radius:10px}
 blockquote{border-left:4px solid var(--coral);margin:1.4rem 0;padding:.2rem 0 .2rem 1rem;color:var(--muted)}
+.bio-links{display:grid;gap:.8rem;margin:1.8rem 0}.bio-links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;font-weight:700}.bio-links a span{display:block;color:var(--muted);font-weight:500;font-size:.92rem}.bio-links a:hover{border-color:var(--coral)}
 footer.site{border-top:1px solid var(--line);color:var(--muted);padding:1.6rem 1.25rem;text-align:center;font-size:.92rem}
 `;
 
@@ -240,13 +241,36 @@ ${p.html}
     }));
   }
 
-  // Painel Decap CMS e uploads.
+
+  // /bio — página de links para Instagram e TikTok.
+  const bioLinks = [
+    ['Site Nerd na Voz', 'nerdnavoz.com', 'https://nerdnavoz.com/'],
+    ['Blog', 'Artigos sobre a voz, um pilar de cada vez', 'https://nerdnavoz.com/blog'],
+    ['Instagram @jozielvoz', 'Aulas de canto e técnica vocal', 'https://www.instagram.com/jozielvoz'],
+    ['Instagram @josielreels', 'Vídeos curtos', 'https://www.instagram.com/josielreels'],
+    ['TikTok @josielsoaresshop', 'Achados e vídeos', 'https://www.tiktok.com/@josielsoaresshop'],
+    ['Facebook Josiel Soares', 'Página oficial', 'https://www.facebook.com/profile.php?id=101177105078549'],
+    ['Instagram @dons_emlouvor', 'Ministério de louvor', 'https://www.instagram.com/dons_emlouvor'],
+  ];
+  await mkdir(path.join(dist, 'bio'), { recursive: true });
+  await writeFile(path.join(dist, 'bio', 'index.html'), layout({
+    title: 'Links',
+    description: 'Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.',
+    body: `<p class="kicker">Josiel Soares · Nerd na Voz</p>
+<h1>A voz, estudada por todos os lados</h1>
+<p>Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
+<div class="bio-links">
+${bioLinks.map(([nome, desc, url]) => `  <a href="${url}" rel="noopener">${nome}<span>${desc}</span></a>`).join('\n')}
+</div>`,
+  }));
+
+  // Painel e uploads.
   await cp(path.join(root, 'admin'), path.join(dist, 'admin'), { recursive: true });
   if (existsSync(path.join(root, 'assets'))) {
     await cp(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true });
   }
 
-  console.log(`Build OK: home + /blog (${posts.length} artigo(s) publicado(s)) + /admin -> dist/`);
+  console.log(`Build OK: home + /blog (${posts.length} artigo(s) publicado(s)) + /bio + /admin -> dist/`);
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });
