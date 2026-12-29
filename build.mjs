@@ -127,7 +127,7 @@ function layout({ title, description, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)} · Nerd na Voz</title>
-<meta name="description" content="${esc(description || 'Nerd na Voz — a voz estudada por todos os lados.')}">
+<meta name="description" content="${esc(description || 'Nerd na Voz — nerdices musicais.')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,900&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
     title: 'Blog',
     description: 'Artigos do Nerd na Voz: ciência musical, musicologia, teologia musical, antropologia vocal, história, psicologia musical, voz falada, voz cantada e cinema e música.',
     body: `<p class="kicker">Nerd na Voz · Blog</p>
-<h1>A voz, estudada por todos os lados</h1>
+<h1>Nerdices musicais</h1>
 <p>Artigos de Josiel Soares sobre os pilares do Nerd na Voz.</p>
 ${listBody}`,
   }));
@@ -280,7 +280,7 @@ ${p.html}
 <body>
 <main>
 <div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
-<h1 style="text-align:center">A voz, estudada por todos os lados</h1>
+<h1 style="text-align:center">Nerdices musicais</h1>
 <p style="text-align:center">Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
 <div class="bio-links">
 ${bioLinks.map(([nome, desc, url, icone]) => `  <a href="${url}" rel="noopener">${ICONES[icone] || ''}<span style="display:block"><strong>${nome}</strong><span>${desc}</span></span></a>`).join('\n')}
