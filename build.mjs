@@ -147,7 +147,7 @@ function layout({ title, description, body }) {
 <main>
 ${body}
 </main>
-<footer class="site">Nerd na Voz · nerdnavoz.com · <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a></footer>
+<footer class="site">Nerd na Voz · nerdnavoz.com · <a href="/sobre">Sobre</a> · <a href="/contato">Contato</a> · <a href="/privacidade">Política de Privacidade</a> · <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a></footer>
 </body>
 </html>
 `;
@@ -253,6 +253,60 @@ ${p.html}
     }));
   }
 
+
+
+  // Páginas institucionais (Sobre, Contato, Privacidade) — exigidas para monetização.
+  const paginas = {
+    sobre: {
+      title: 'Sobre',
+      description: 'Sobre Josiel Soares e o projeto Nerd na Voz.',
+      body: `<p class="kicker">Nerd na Voz</p>
+<h1>Sobre</h1>
+<p>O <strong>Nerd na Voz</strong> é um projeto de <strong>Josiel Soares</strong>, cantor, professor particular de canto (aulas online e presenciais) e diretor musical, dedicado a estudar a voz humana por vários ângulos: ciência musical, musicologia, teologia musical, antropologia vocal e musical, história, psicologia musical, técnicas vocais para a voz falada e cantada, e a voz no cinema — dublagem, interpretação, canções e trilhas sonoras.</p>
+<p>A proposta é simples: nerdices musicais com profundidade. Cada artigo e vídeo investiga uma pergunta sobre a voz — como ela funciona, como ela emociona, como ela aparece na história, na fé e nas telas.</p>
+<p>Josiel também oferece mentoria e aulas particulares de canto. Para saber mais, fale pelo <a href="/contato">contato</a> ou pelo Instagram <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>.</p>`,
+    },
+    contato: {
+      title: 'Contato',
+      description: 'Fale com Josiel Soares, do Nerd na Voz.',
+      body: `<p class="kicker">Nerd na Voz</p>
+<h1>Contato</h1>
+<p>Para aulas de canto, mentoria, convites, parcerias ou dúvidas sobre o conteúdo do site, fale com Josiel Soares:</p>
+<ul>
+<li>WhatsApp (aulas e mentoria): <a href="https://wa.me/5511936194445?text=Ol%C3%A1%2C%20Josiel!%20Quero%20saber%20mais%20sobre%20as%20aulas%20de%20canto." rel="noopener">+55 11 93619-4445</a></li>
+<li>Instagram: <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a></li>
+<li>YouTube: <a href="https://www.youtube.com/@nerdnavoz" rel="noopener">@nerdnavoz</a></li>
+<li>TikTok: <a href="https://www.tiktok.com/@jozielvoz" rel="noopener">@jozielvoz</a></li>
+<li>Facebook: <a href="https://www.facebook.com/nerdnavoz" rel="noopener">facebook.com/nerdnavoz</a></li>
+</ul>
+<p>Todas as redes em um só lugar: <a href="/bio">nerdnavoz.com/bio</a>.</p>`,
+    },
+    privacidade: {
+      title: 'Política de Privacidade',
+      description: 'Política de Privacidade do site nerdnavoz.com.',
+      body: `<p class="kicker">Nerd na Voz</p>
+<h1>Política de Privacidade</h1>
+<p><em>Última atualização: 29 de dezembro de 2026.</em></p>
+<h2>Quem somos</h2>
+<p>Este site, nerdnavoz.com, é mantido por Josiel Soares, responsável pelo projeto Nerd na Voz. Para questões sobre privacidade, use os canais da página de <a href="/contato">contato</a>.</p>
+<h2>Dados que coletamos</h2>
+<p>Não pedimos cadastro para ler os artigos. Se você entrar em contato por WhatsApp, e-mail ou redes sociais, usaremos apenas os dados que você enviar (como nome e mensagem) para responder e, se for o caso, combinar aulas ou mentoria.</p>
+<h2>Cookies e anúncios</h2>
+<p>Este site pode exibir anúncios de parceiros, como o Google AdSense. Esses parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com" rel="noopener">Configurações de anúncios do Google</a> e gerenciar ou bloquear cookies nas configurações do seu navegador.</p>
+<h2>Estatísticas</h2>
+<p>Podemos usar ferramentas de estatísticas de acesso para entender quais artigos são mais lidos e melhorar o conteúdo. Esses dados são agregados e não identificam você pessoalmente.</p>
+<h2>Links externos</h2>
+<p>O site contém links para redes sociais e outros sites. Não somos responsáveis pelas práticas de privacidade desses terceiros; recomendamos ler as políticas de cada um.</p>
+<h2>Seus direitos</h2>
+<p>Conforme a Lei Geral de Proteção de Dados (LGPD), você pode solicitar acesso, correção ou exclusão dos seus dados pessoais que tenhamos recebido. Basta pedir pelos canais de <a href="/contato">contato</a>.</p>
+<h2>Alterações</h2>
+<p>Esta política pode ser atualizada. A data no topo indica a versão vigente.</p>`,
+    },
+  };
+  for (const [slug, pagina] of Object.entries(paginas)) {
+    await mkdir(path.join(dist, slug), { recursive: true });
+    await writeFile(path.join(dist, slug, 'index.html'), layout(pagina));
+  }
 
   // /bio — página de links para Instagram e TikTok.
   const bioLinks = [
