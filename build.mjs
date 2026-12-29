@@ -146,7 +146,6 @@ function layout({ title, description, body }) {
   <nav aria-label="Menu principal">
     <a href="/">Início</a>
     <a href="/blog">Blog</a>
-    <a href="/#pilares">Pilares</a>
     <a href="/#aulas">Aulas</a>
     <a href="/sobre">Sobre</a>
     <a href="/contato">Contato</a>
