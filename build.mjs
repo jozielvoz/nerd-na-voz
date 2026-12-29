@@ -250,7 +250,7 @@ ${p.html}
     ['Instagram @nerdnavoz_', 'O Nerd na Voz no Instagram', 'https://www.instagram.com/nerdnavoz_'],
     ['TikTok @jozielvoz', 'Vídeos curtos', 'https://www.tiktok.com/@jozielvoz'],
     ['YouTube @nerdnavoz', 'Vídeos longos', 'https://www.youtube.com/@nerdnavoz'],
-    ['Facebook Josiel Soares', 'Página oficial', 'https://www.facebook.com/profile.php?id=101177105078549'],
+    ['Facebook @nerdnavoz', 'Página oficial', 'https://www.facebook.com/nerdnavoz'],
   ];
   await mkdir(path.join(dist, 'bio'), { recursive: true });
   await writeFile(path.join(dist, 'bio', 'index.html'), layout({
