@@ -447,6 +447,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
           <div class="result-grid" id="afinacaoGrid" hidden>
             <div class="cell"><b>Nota alvo</b><span id="alvoNota">—</span></div>
             <div class="cell"><b>Sua voz</b><span id="suaNota">—</span></div>
+            <div class="cell"><b>Última nota</b><span id="ultimaNota">—</span></div>
             <div class="cell"><b>Diferença</b><span id="difCents">—</span></div>
             <div class="cell"><b>Acertos</b><span id="placar">0 de 0</span></div>
           </div>
@@ -811,7 +812,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
   });
   var statusEl=document.getElementById("afinacaoStatus"), grid=document.getElementById("afinacaoGrid"),
       barra=document.getElementById("afinacaoBarra"), alvoEl=document.getElementById("alvoNota"),
-      suaEl=document.getElementById("suaNota"), difEl=document.getElementById("difCents"),
+      suaEl=document.getElementById("suaNota"), ultimaEl=document.getElementById("ultimaNota"), difEl=document.getElementById("difCents"),
       placarEl=document.getElementById("placar"), msgEl=document.getElementById("afinacaoMsg"),
       cursor=document.getElementById("afinacaoCursor"), btnOuvir=document.getElementById("btnOuvirDeNovo");
   function nome(midi){return NAMES[midi%12]+(Math.floor(midi/12)-1);}
@@ -922,7 +923,10 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
         requestAnimationFrame(loop);
         analisador.getFloatTimeDomainData(buf);
         var freq=detectarPitch(buf,ctx.sampleRate);
-        if(freq<=0){ suaEl.textContent="—"; return; }
+        if(freq<=0){
+          if(suaEl.textContent!=="—") ultimaEl.textContent=suaEl.textContent;
+          suaEl.textContent="—"; return;
+        }
         var midiFloat=69+12*Math.log2(freq/440);
         var midiPerto=Math.round(midiFloat);
         suaEl.textContent=nome(midiPerto);
