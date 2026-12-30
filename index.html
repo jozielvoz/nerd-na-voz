@@ -829,18 +829,31 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
   function detectarPitch(buf,sampleRate){
     var rms=0; for(var i=0;i<buf.length;i++) rms+=buf[i]*buf[i];
     rms=Math.sqrt(rms/buf.length);
-    if(rms<0.012) return -1;
-    var melhor=-1, melhorCorr=0, ultimoCorr=1;
-    var minP=Math.floor(sampleRate/600), maxP=Math.floor(sampleRate/70);
+    if(rms<0.008) return -1;
+    var minP=Math.floor(sampleRate/700), maxP=Math.floor(sampleRate/65);
+    var melhor=-1, melhorCorr=0;
+    var corrs=[];
     for(var p=minP;p<=maxP;p++){
-      var corr=0;
-      for(var j=0;j<buf.length-p;j++) corr+=buf[j]*buf[j+p];
-      corr/= (buf.length-p);
-      if(corr>0.9 && corr>ultimoCorr && corr>melhorCorr){ melhorCorr=corr; melhor=p; }
-      ultimoCorr=corr;
+      var soma=0, e1=0, e2=0;
+      for(var j=0;j<buf.length-p;j++){
+        soma+=buf[j]*buf[j+p]; e1+=buf[j]*buf[j]; e2+=buf[j+p]*buf[j+p];
+      }
+      var corr=soma/Math.sqrt(e1*e2+1e-12);
+      corrs.push(corr);
+      if(corr>melhorCorr){ melhorCorr=corr; melhor=p; }
     }
-    if(melhor===-1) return -1;
-    return sampleRate/melhor;
+    if(melhorCorr<0.75) return -1;
+    /* evita oitava acima: procura pico quase tao bom em periodo menor */
+    for(var k=0;k<corrs.length;k++){
+      if(corrs[k]>0.92*melhorCorr && corrs[k]>0.8){ melhor=minP+k; break; }
+    }
+    var idx=melhor-minP;
+    var ajuste=0;
+    if(idx>0 && idx<corrs.length-1){
+      var a=corrs[idx-1], b=corrs[idx], c=corrs[idx+1];
+      ajuste=0.5*(a-c)/(a-2*b+c+1e-12);
+    }
+    return sampleRate/(melhor+ajuste);
   }
   document.getElementById("btnMic").addEventListener("click",function(){
     var btn=this;
@@ -854,7 +867,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
       statusEl.textContent="Microfone ativo. Toque uma nota e cante de volta.";
       var ctx=new (window.AudioContext||window.webkitAudioContext)();
       var fonte=ctx.createMediaStreamSource(stream);
-      var analisador=ctx.createAnalyser(); analisador.fftSize=4096;
+      var analisador=ctx.createAnalyser(); analisador.fftSize=2048;
       fonte.connect(analisador);
       var buf=new Float32Array(analisador.fftSize);
       var estavel=0;
