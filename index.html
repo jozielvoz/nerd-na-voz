@@ -842,6 +842,33 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
     placarEl.textContent=acertos+" de "+tentativas;
   });
   btnOuvir.addEventListener("click",function(){ if(alvo!==null) tocar(alvo); });
+  function somAcerto(){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    var t=audioCtx.currentTime;
+    [880,1318.5].forEach(function(f,i){
+      var osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+      osc.type="sine"; osc.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+i*0.12);
+      g.gain.exponentialRampToValueAtTime(0.35,t+i*0.12+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.12+0.45);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t+i*0.12); osc.stop(t+i*0.12+0.5);
+    });
+  }
+  function somErro(){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    var t=audioCtx.currentTime;
+    [196,185].forEach(function(f,i){
+      var osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+      osc.type="sawtooth"; osc.frequency.value=f;
+      var filtro=audioCtx.createBiquadFilter(); filtro.type="lowpass"; filtro.frequency.value=900;
+      g.gain.setValueAtTime(0.0001,t+i*0.16);
+      g.gain.exponentialRampToValueAtTime(0.18,t+i*0.16+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.16+0.22);
+      osc.connect(filtro); filtro.connect(g); g.connect(audioCtx.destination);
+      osc.start(t+i*0.16); osc.stop(t+i*0.16+0.25);
+    });
+  }
   function detectarPitch(buf,sampleRate){
     var rms=0; for(var i=0;i<buf.length;i++) rms+=buf[i]*buf[i];
     rms=Math.sqrt(rms/buf.length);
@@ -886,7 +913,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
       var analisador=ctx.createAnalyser(); analisador.fftSize=2048;
       fonte.connect(analisador);
       var buf=new Float32Array(analisador.fftSize);
-      var estavel=0;
+      var estavel=0, erradoEstavel=0, ultimoErro=0;
       (function loop(){
         requestAnimationFrame(loop);
         analisador.getFloatTimeDomainData(buf);
@@ -904,13 +931,19 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
           estavel++;
           msgEl.textContent="Isso! Nota afinada.";
           if(estavel>45 && !contou){
-            contou=true; acertos++;
+            contou=true; acertos++; somAcerto();
             placarEl.textContent=acertos+" de "+tentativas;
             statusEl.textContent="Acertou o "+nome(alvo)+"! Toque em \u201cTocar uma nota\u201d para a próxima.";
           }
         } else {
           estavel=0;
           msgEl.textContent=cents<0?"um pouco abaixo — suba":"um pouco acima — desça";
+          if(Math.abs(cents)>60 && !contou){
+            erradoEstavel++;
+            if(erradoEstavel>90 && Date.now()-ultimoErro>2500){
+              somErro(); ultimoErro=Date.now(); erradoEstavel=0;
+            }
+          } else erradoEstavel=0;
         }
       })();
     })
