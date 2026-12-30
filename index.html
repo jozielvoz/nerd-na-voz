@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
           <button class="mode" type="button" data-voz="homem" aria-pressed="true">Homem</button>
           <button class="mode" type="button" data-voz="mulher" aria-pressed="false">Mulher</button>
         </div>
-        <p class="mode-hint" id="vozHint">Notas na região confortável da voz masculina, do Dó 3 ao Mi 4.</p>
+        <p class="mode-hint" id="vozHint">Notas na região confortável da voz masculina, do Dó 3 ao Si 4.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 22px">
           <button class="btn btn-coral" id="btnNota" type="button">Tocar uma nota</button>
           <button class="btn btn-light" id="btnMic" type="button">Ativar microfone</button>
@@ -803,7 +803,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
       btn.setAttribute("aria-pressed","true");
       voz=btn.dataset.voz;
       document.getElementById("vozHint").textContent = voz==="homem"
-        ? "Notas na região confortável da voz masculina, do Dó 3 ao Mi 4."
+        ? "Notas na região confortável da voz masculina, do Dó 3 ao Si 4."
         : "Notas na região confortável da voz feminina, do Fá 3 ao Ré 5.";
     });
   });
@@ -831,7 +831,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
     });
   }
   document.getElementById("btnNota").addEventListener("click",function(){
-    if(voz==="homem") alvo=48+Math.floor(Math.random()*17); /* Dó 3 a Mi 4 */
+    if(voz==="homem") alvo=48+Math.floor(Math.random()*24); /* Dó 3 a Si 4 */
     else alvo=53+Math.floor(Math.random()*22); /* Fá 3 a Ré 5 */
     contou=false; tentativas++;
     tocar(alvo);
