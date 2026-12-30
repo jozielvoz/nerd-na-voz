@@ -273,9 +273,11 @@ ${p.html}
       body: `<p class="kicker">Nerd na Voz</p>
 <h1>Sobre</h1>
 <img src="/assets/josiel-sobre.jpg" alt="Josiel Soares sorrindo, de jaqueta marrom e óculos" style="width:100%;max-width:520px;height:auto;display:block;border-radius:12px;margin:0 0 1.4rem">
-<p>O <strong>Nerd na Voz</strong> é um projeto de <strong>Josiel Soares</strong>, cantor, professor particular de canto (aulas online e presenciais) e diretor musical, dedicado a estudar a voz humana por vários ângulos: ciência musical, musicologia, teologia musical, antropologia vocal e musical, história, psicologia musical, técnicas vocais para a voz falada e cantada, e a voz no cinema — dublagem, interpretação, canções e trilhas sonoras.</p>
-<p>A proposta é simples: nerdices musicais com profundidade. Cada artigo e vídeo investiga uma pergunta sobre a voz — como ela funciona, como ela emociona, como ela aparece na história, na fé e nas telas.</p>
-<p>Josiel também oferece mentoria e aulas particulares de canto. Para saber mais, fale pelo <a href="/contato">contato</a> ou pelo Instagram <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>.</p>`,
+<p>Canto desde os 14 anos. Nasci para louvar o Senhor, estudo canto há mais de uma década e faz 6 anos que decidi ensinar também.</p>
+<p>Além da formação em pedagogia vocal pelo Studio Márcio Markkx, fiz workshops e não parei de estudar para me tornar um Vocal Coach. Fiz cursos para voz falada e cantada.</p>
+<p>E tenho estudado música de um jeito diferente do que a maioria dos professores faz: resolvi misturar outras áreas com o estudo de voz e música, como teologia musical, psicologia musical, antropologia musical, hinologia, cinema, filosofia e etc. Assim nasceu o <strong>Nerd na Voz</strong>.</p>
+<p>Aqui tem um pouco de mim, de uma forma bem-humorada, irreverente e sincera. Quero ensinar o que aprendi e também o que aprendo todos os dias. Afinal... o segredo é nunca parar de estudar.</p>
+<p>Josiel também oferece mentoria e aulas particulares de canto, online e presenciais. Para saber mais, fale pelo <a href="/contato">contato</a> ou pelo Instagram <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>.</p>`,
     },
     contato: {
       title: 'Contato',
