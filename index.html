@@ -406,6 +406,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
 
   </div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
   <!-- MANIFESTO -->
   <div class="manifesto">
     <div class="wrap cols">
@@ -616,6 +620,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
 (function(){
   "use strict";
 
+
+  /* rolagem dos campos de estudo */
+  var words = ["Ciência musical","Musicologia","Teologia musical","Antropologia vocal","História da voz","Psicologia musical","Voz falada","Voz cantada","Dublagem","Trilha sonora","Hinologia","Acústica"];
+  var half = words.map(function(w){ return "<span>" + w + "</span><span class='dot'>✦</span>"; }).join("");
+  document.getElementById("marqueeTrack").innerHTML = half + half;
 
   /* ---------- laboratório: extensão ---------- */
   var NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
