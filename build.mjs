@@ -272,11 +272,7 @@ ${p.html}
       description: 'Sobre Josiel Soares e o projeto Nerd na Voz.',
       body: `<p class="kicker">Nerd na Voz</p>
 <h1>Sobre</h1>
-<img src="/assets/josiel-sobre.jpg" alt="Josiel Soares sorrindo, de jaqueta marrom e óculos" style="width:100%;max-width:520px;height:auto;display:block;border-radius:12px;margin:0 0 1.4rem">
-<p>Canto desde os 14 anos. Nasci para louvar o Senhor, estudo canto há mais de uma década e há 6 anos decidi ensinar também.</p>
-<p>Além da formação em pedagogia vocal pelo Studio Márcio Markkx, fiz workshops e não parei de estudar para me tornar um vocal coach. Fiz cursos para voz falada e cantada.</p>
-<p>E tenho estudado música de um jeito diferente do que a maioria dos professores faz: resolvi misturar outras áreas com o estudo de voz e música, como teologia musical, psicologia musical, antropologia musical, hinologia, cinema e filosofia. Assim nasceu o <strong>Nerd na Voz</strong>.</p>
-<p>Aqui tem um pouco de mim, de uma forma bem-humorada, irreverente e sincera. Quero ensinar o que aprendi e também o que aprendo todos os dias. Afinal... o segredo é nunca parar de estudar.</p>
+<p>O <strong>Nerd na Voz</strong> é o projeto de <strong>Josiel Soares</strong> para estudar voz e música misturando ciência musical, teologia, psicologia, antropologia, hinologia, cinema e filosofia — de forma bem-humorada, irreverente e sincera. A apresentação completa dele está na <a href="/#quem-sou">página principal</a>.</p>
 <p>Josiel também oferece mentoria e aulas particulares de canto, online e presenciais. Para saber mais, fale pelo <a href="/contato">contato</a> ou pelo Instagram <a href="https://www.instagram.com/nerdnavoz_" rel="noopener">@nerdnavoz_</a>.</p>`,
     },
     contato: {
