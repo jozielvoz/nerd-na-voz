@@ -425,11 +425,43 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
     </div>
   </section>
 
+  <!-- TREINO DE AFINAÇÃO -->
+  <section id="afinacao" style="padding-top:8px">
+    <div class="wrap">
+      <div class="tool">
+        <p class="sec-tag">02 · Treino de afinação</p>
+        <h2>Ouça a nota. Cante a nota.</h2>
+        <p class="lead">O site toca uma nota no piano e você canta de volta. O microfone escuta sua voz e mostra, em tempo real, se você acertou, se está abaixo ou acima — e quantos cents faltam. Treine um pouco todo dia e sua percepção auditiva afina junto.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0">
+          <button class="btn btn-coral" id="btnNota" type="button">Tocar uma nota</button>
+          <button class="btn btn-light" id="btnMic" type="button">Ativar microfone</button>
+          <button class="btn btn-ghost" id="btnOuvirDeNovo" type="button" hidden>Ouvir de novo</button>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="r-empty" id="afinacaoStatus">Toque em "Tocar uma nota" para começar. Depois ative o microfone e cante a nota que ouviu, com um "lá" sustentado.</p>
+          <div class="result-grid" id="afinacaoGrid" hidden>
+            <div class="cell"><b>Nota alvo</b><span id="alvoNota">—</span></div>
+            <div class="cell"><b>Sua voz</b><span id="suaNota">—</span></div>
+            <div class="cell"><b>Diferença</b><span id="difCents">—</span></div>
+            <div class="cell"><b>Acertos</b><span id="placar">0 de 0</span></div>
+          </div>
+          <div class="range-bar" id="afinacaoBarra" hidden>
+            <div class="rb-head"><span>abaixo</span><span id="afinacaoMsg">cante...</span><span>acima</span></div>
+            <div class="rb-track"><div id="afinacaoCursor" style="position:absolute;top:-4px;bottom:-4px;width:6px;background:#ffc94d;left:50%;transition:left .12s"></div></div>
+          </div>
+        </div>
+        <div class="tool-foot">
+          <p class="note">Sua voz é analisada só no seu aparelho, em tempo real — nada é gravado nem enviado para o site. Use fone de ouvido para o microfone não captar o piano. Cante sem forçar; dor ou rouquidão = pare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ESTUDOS -->
   <section id="estudos" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-tag">02 · Estudos &amp; pautas</p>
+        <p class="sec-tag">03 · Estudos &amp; pautas</p>
         <h2>Perguntas que viram conteúdo</h2>
         <p>As primeiras pautas do Nerd na Voz — uma para cada pilar, e duas para o cinema. Filtre pelo seu interesse e abra a pauta para ver o que cada estudo investiga.</p>
       </div>
@@ -449,7 +481,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   <section class="aulas" id="aulas">
     <div class="wrap aulas-grid">
       <div>
-        <p class="sec-tag">03 · Aulas</p>
+        <p class="sec-tag">04 · Aulas</p>
         <h2>Quem não sabe pode aprender, <em>e quem já sabe pode melhorar.</em></h2>
         <p class="lead">O conteúdo do Nerd na Voz nasce da prática: Josiel Soares é cantor, professor de canto particular e diretor musical do ministério @dons_emlouvor. Na aula, todo esse estudo vira treino feito para a sua voz — falada, cantada, ou as duas.</p>
         <ul>
@@ -477,7 +509,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   <section style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-tag">04 · Perguntas frequentes</p>
+        <p class="sec-tag">05 · Perguntas frequentes</p>
         <h2>Antes de mergulhar</h2>
       </div>
       <div class="faq">
@@ -754,6 +786,109 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
 if(!b||!m)return;
 b.addEventListener('click',function(){var aberto=m.classList.toggle('aberto');b.setAttribute('aria-expanded',String(aberto));b.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');});
 m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('aberto');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+(function(){
+  var NAMES=["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+  var alvo=null, acertos=0, tentativas=0, contou=false, audioCtx=null;
+  var statusEl=document.getElementById("afinacaoStatus"), grid=document.getElementById("afinacaoGrid"),
+      barra=document.getElementById("afinacaoBarra"), alvoEl=document.getElementById("alvoNota"),
+      suaEl=document.getElementById("suaNota"), difEl=document.getElementById("difCents"),
+      placarEl=document.getElementById("placar"), msgEl=document.getElementById("afinacaoMsg"),
+      cursor=document.getElementById("afinacaoCursor"), btnOuvir=document.getElementById("btnOuvirDeNovo");
+  function nome(midi){return NAMES[midi%12]+(Math.floor(midi/12)-1);}
+  function tocar(midi){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var freq=440*Math.pow(2,(midi-69)/12), t=audioCtx.currentTime;
+    var gain=audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001,t);
+    gain.gain.exponentialRampToValueAtTime(0.5,t+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t+2.4);
+    var filtro=audioCtx.createBiquadFilter(); filtro.type="lowpass";
+    filtro.frequency.value=Math.min(5200,freq*9); filtro.connect(gain); gain.connect(audioCtx.destination);
+    [[1,1],[2,0.42],[3,0.18],[4,0.08]].forEach(function(par){
+      var osc=audioCtx.createOscillator(); osc.type="sine"; osc.frequency.value=freq*par[0];
+      var g=audioCtx.createGain(); g.gain.setValueAtTime(par[1],t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+2.4/par[0]);
+      osc.connect(g); g.connect(filtro); osc.start(t); osc.stop(t+2.45);
+    });
+  }
+  document.getElementById("btnNota").addEventListener("click",function(){
+    alvo=53+Math.floor(Math.random()*17); /* Fá 3 a Lá 4: região confortável */
+    contou=false; tentativas++;
+    tocar(alvo);
+    grid.hidden=false; barra.hidden=false; btnOuvir.hidden=false;
+    alvoEl.textContent=nome(alvo);
+    statusEl.textContent="Nota tocada. Agora cante essa nota, sustentando um \u201clá\u201d.";
+    msgEl.textContent="cante...";
+    placarEl.textContent=acertos+" de "+tentativas;
+  });
+  btnOuvir.addEventListener("click",function(){ if(alvo!==null) tocar(alvo); });
+  function detectarPitch(buf,sampleRate){
+    var rms=0; for(var i=0;i<buf.length;i++) rms+=buf[i]*buf[i];
+    rms=Math.sqrt(rms/buf.length);
+    if(rms<0.012) return -1;
+    var melhor=-1, melhorCorr=0, ultimoCorr=1;
+    var minP=Math.floor(sampleRate/600), maxP=Math.floor(sampleRate/70);
+    for(var p=minP;p<=maxP;p++){
+      var corr=0;
+      for(var j=0;j<buf.length-p;j++) corr+=buf[j]*buf[j+p];
+      corr/= (buf.length-p);
+      if(corr>0.9 && corr>ultimoCorr && corr>melhorCorr){ melhorCorr=corr; melhor=p; }
+      ultimoCorr=corr;
+    }
+    if(melhor===-1) return -1;
+    return sampleRate/melhor;
+  }
+  document.getElementById("btnMic").addEventListener("click",function(){
+    var btn=this;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      statusEl.textContent="Este navegador não liberou o microfone. Tente no Chrome ou Safari atualizado.";
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+    .then(function(stream){
+      btn.textContent="Microfone ativo"; btn.disabled=true;
+      statusEl.textContent="Microfone ativo. Toque uma nota e cante de volta.";
+      var ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var fonte=ctx.createMediaStreamSource(stream);
+      var analisador=ctx.createAnalyser(); analisador.fftSize=4096;
+      fonte.connect(analisador);
+      var buf=new Float32Array(analisador.fftSize);
+      var estavel=0;
+      (function loop(){
+        requestAnimationFrame(loop);
+        analisador.getFloatTimeDomainData(buf);
+        var freq=detectarPitch(buf,ctx.sampleRate);
+        if(freq<=0){ suaEl.textContent="—"; return; }
+        var midiFloat=69+12*Math.log2(freq/440);
+        var midiPerto=Math.round(midiFloat);
+        suaEl.textContent=nome(midiPerto);
+        if(alvo===null) return;
+        var cents=Math.round((midiFloat-alvo)*100);
+        difEl.textContent=(cents>0?"+":"")+cents+" cents";
+        var pos=Math.max(0,Math.min(100,50+cents/2));
+        cursor.style.left=pos+"%";
+        if(Math.abs(cents)<=35){
+          estavel++;
+          msgEl.textContent="Isso! Nota afinada.";
+          if(estavel>45 && !contou){
+            contou=true; acertos++;
+            placarEl.textContent=acertos+" de "+tentativas;
+            statusEl.textContent="Acertou o "+nome(alvo)+"! Toque em \u201cTocar uma nota\u201d para a próxima.";
+          }
+        } else {
+          estavel=0;
+          msgEl.textContent=cents<0?"um pouco abaixo — suba":"um pouco acima — desça";
+        }
+      })();
+    })
+    .catch(function(){
+      statusEl.textContent="Microfone não autorizado. Permita o acesso ao microfone para treinar — sua voz não sai do aparelho.";
+    });
+  });
 })();
 </script>
 </body>
