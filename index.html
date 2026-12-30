@@ -432,7 +432,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
         <p class="sec-tag">02 · Treino de afinação</p>
         <h2>Ouça a nota. Cante a nota.</h2>
         <p class="lead">O site toca uma nota no piano e você canta de volta. O microfone escuta sua voz e mostra, em tempo real, se você acertou, se está abaixo ou acima — e quantos cents faltam. Treine um pouco todo dia e sua percepção auditiva afina junto.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px" role="group" aria-label="Sua voz">
+          <button class="mode" type="button" data-voz="homem" aria-pressed="true">Homem</button>
+          <button class="mode" type="button" data-voz="mulher" aria-pressed="false">Mulher</button>
+        </div>
+        <p class="mode-hint" id="vozHint">Notas na região confortável da voz masculina, do Dó 3 ao Mi 4.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 22px">
           <button class="btn btn-coral" id="btnNota" type="button">Tocar uma nota</button>
           <button class="btn btn-light" id="btnMic" type="button">Ativar microfone</button>
           <button class="btn btn-ghost" id="btnOuvirDeNovo" type="button" hidden>Ouvir de novo</button>
@@ -791,7 +796,17 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
 <script>
 (function(){
   var NAMES=["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
-  var alvo=null, acertos=0, tentativas=0, contou=false, audioCtx=null;
+  var alvo=null, acertos=0, tentativas=0, contou=false, audioCtx=null, voz="homem";
+  document.querySelectorAll("[data-voz]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll("[data-voz]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      voz=btn.dataset.voz;
+      document.getElementById("vozHint").textContent = voz==="homem"
+        ? "Notas na região confortável da voz masculina, do Dó 3 ao Mi 4."
+        : "Notas na região confortável da voz feminina, do Fá 3 ao Lá 4.";
+    });
+  });
   var statusEl=document.getElementById("afinacaoStatus"), grid=document.getElementById("afinacaoGrid"),
       barra=document.getElementById("afinacaoBarra"), alvoEl=document.getElementById("alvoNota"),
       suaEl=document.getElementById("suaNota"), difEl=document.getElementById("difCents"),
@@ -816,7 +831,8 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.re
     });
   }
   document.getElementById("btnNota").addEventListener("click",function(){
-    alvo=53+Math.floor(Math.random()*17); /* Fá 3 a Lá 4: região confortável */
+    if(voz==="homem") alvo=48+Math.floor(Math.random()*17); /* Dó 3 a Mi 4 */
+    else alvo=53+Math.floor(Math.random()*17); /* Fá 3 a Lá 4 */
     contou=false; tentativas++;
     tocar(alvo);
     grid.hidden=false; barra.hidden=false; btnOuvir.hidden=false;
