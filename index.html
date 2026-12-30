@@ -407,29 +407,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
 
 
 
-  <!-- LABORATÓRIO -->
-  <section id="laboratorio" style="padding-top:8px">
-    <div class="wrap">
-      <div class="tool">
-        <p class="sec-tag">01 · Laboratório da voz</p>
-        <h2>Qual é a sua extensão vocal?</h2>
-        <p class="lead">Toque nas notas, acompanhe com a voz e marque os extremos que você alcança <strong>sem forçar</strong>. Veja o alcance em semitons, oitavas e região predominante.</p>
-        <p class="mode-hint" id="modeHint"></p>
-        <div class="keys" id="keys" role="group" aria-label="Teclado de notas de Dó 2 a Dó 6"></div>
-        <div class="result" id="result" aria-live="polite"></div>
-        <div class="tool-foot">
-          <p class="note">Extensão não é classificação vocal: tenor, soprano e afins dependem de timbre e tessitura, e isso só uma avaliação ao vivo confirma. Dor ou rouquidão ao usar a voz = pare e procure um profissional.</p>
-          <button class="btn btn-light" id="resetRange" type="button">Recomeçar</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- TREINO DE AFINAÇÃO -->
   <section id="afinacao" style="padding-top:8px">
     <div class="wrap">
       <div class="tool">
-        <p class="sec-tag">02 · Treino de afinação</p>
+        <p class="sec-tag">01 · Treino de afinação</p>
         <h2>Ouça a nota. Cante a nota.</h2>
         <p class="lead">O site toca uma nota no piano e você canta de volta. O microfone escuta sua voz e mostra, em tempo real, se você acertou, se está abaixo ou acima — e quantos cents faltam. Treine um pouco todo dia e sua percepção auditiva afina junto.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px" role="group" aria-label="Sua voz">
@@ -458,6 +440,24 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
         </div>
         <div class="tool-foot">
           <p class="note">Sua voz é analisada só no seu aparelho, em tempo real — nada é gravado nem enviado para o site. Use fone de ouvido para o microfone não captar o piano. Cante sem forçar; dor ou rouquidão = pare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABORATÓRIO -->
+  <section id="laboratorio" style="padding-top:8px">
+    <div class="wrap">
+      <div class="tool">
+        <p class="sec-tag">02 · Laboratório da voz</p>
+        <h2>Qual é a sua extensão vocal?</h2>
+        <p class="lead">Toque nas notas, acompanhe com a voz e marque os extremos que você alcança <strong>sem forçar</strong>. Veja o alcance em semitons, oitavas e região predominante.</p>
+        <p class="mode-hint" id="modeHint"></p>
+        <div class="keys" id="keys" role="group" aria-label="Teclado de notas de Dó 2 a Dó 6"></div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="tool-foot">
+          <p class="note">Extensão não é classificação vocal: tenor, soprano e afins dependem de timbre e tessitura, e isso só uma avaliação ao vivo confirma. Dor ou rouquidão ao usar a voz = pare e procure um profissional.</p>
+          <button class="btn btn-light" id="resetRange" type="button">Recomeçar</button>
         </div>
       </div>
     </div>
