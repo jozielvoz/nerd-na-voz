@@ -153,7 +153,7 @@ function layout({ title, description, body }) {
 </header>
 <main>
 ${body}
-<section style="margin-top:3rem"><h2>Nerdices musicais no seu e-mail</h2><p>Receba os artigos novos do Nerd na Voz e fique sabendo primeiro dos cursos e das aulas. Sem spam, só música boa.</p><form action="https://app.kit.com/forms/10411818/subscriptions" method="post" target="kit-frame" onsubmit="this.querySelector('button').textContent='Inscrevendo...';setTimeout(()=>{this.innerHTML='<p style=&quot;font-weight:700&quot;>Inscrição feita! Confira seu e-mail para confirmar.</p>'},1200)" style="display:flex;gap:10px;flex-wrap:wrap;max-width:560px">
+<section style="margin-top:3rem"><h2>Nerdices musicais no seu e-mail</h2><p>Receba os artigos novos do Nerd na Voz e fique sabendo primeiro dos cursos e das aulas do Josiel.</p><form action="https://app.kit.com/forms/10411818/subscriptions" method="post" target="kit-frame" onsubmit="this.querySelector('button').textContent='Inscrevendo...';setTimeout(()=>{this.innerHTML='<p style=&quot;font-weight:700&quot;>Inscrição feita! Confira seu e-mail para confirmar.</p>'},1200)" style="display:flex;gap:10px;flex-wrap:wrap;max-width:560px">
 <input type="email" name="email_address" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail" style="flex:1;min-width:220px;padding:14px 16px;border:2px solid var(--line,#ccc);border-radius:10px;font:inherit">
 <button type="submit" style="padding:14px 22px;border:0;border-radius:10px;background:#ffc94d;color:#10233b;font:inherit;font-weight:800;cursor:pointer">Quero receber</button>
 </form>
