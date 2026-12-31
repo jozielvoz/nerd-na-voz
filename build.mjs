@@ -84,8 +84,7 @@ function mdToHtml(md) {
 }
 
 const CSS = `
-:root{--bg:#f2f5f7;--surface:#fff;--ink:#10233b;--muted:#4d6178;--line:#c9d6e2;--coral:#ffc94d;--teal:#1b7fb8;--panel:#0d1d33;--panel-ink:#eef4fa}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1524;--surface:#122238;--ink:#eef4fa;--muted:#a9bccd;--line:#27405e;--coral:#ffc94d;--teal:#4fb3e8}}
+:root{--bg:#0a1524;--surface:#122238;--ink:#eef4fa;--muted:#a9bccd;--line:#27405e;--coral:#ffc94d;--teal:#4fb3e8;--panel:#081120;--panel-ink:#eef4fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.65}
 a{color:var(--teal)}header.site{background:var(--panel);color:var(--panel-ink);padding:1rem 1.25rem;display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap}
 header.site .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:900;font-size:1.35rem;color:var(--panel-ink);text-decoration:none}
@@ -125,7 +124,7 @@ function layout({ title, description, body }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nerd na Voz">
@@ -339,7 +338,7 @@ ${p.html}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <title>Josiel Soares · Nerd na Voz</title>
 <meta name="description" content="Todas as redes de Josiel Soares e do Nerd na Voz em um só lugar.">
