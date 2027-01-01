@@ -84,7 +84,7 @@ function mdToHtml(md) {
 }
 
 const CSS = `
-:root{--bg:#0a1524;--surface:#122238;--ink:#eef4fa;--muted:#a9bccd;--line:#27405e;--coral:#ffc94d;--teal:#4fb3e8;--panel:#081120;--panel-ink:#eef4fa}
+:root{--bg:#0a1524;--surface:#122238;--ink:#eef4fa;--muted:#a9bccd;--line:#27405e;--coral:#3ec6a2;--teal:#ff4757;--panel:#081120;--panel-ink:#eef4fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.65}
 a{color:var(--teal)}header.site{background:var(--panel);color:var(--panel-ink);padding:1rem 1.25rem;display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap}
 header.site .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:900;font-size:1.35rem;color:var(--panel-ink);text-decoration:none}
@@ -154,7 +154,7 @@ function layout({ title, description, body }) {
 ${body}
 <section style="margin-top:3rem"><h2>Nerdices musicais no seu e-mail</h2><p>Receba os artigos novos do Nerd na Voz e fique sabendo primeiro dos cursos e das aulas do Josiel.</p><form action="https://app.kit.com/forms/10411818/subscriptions" method="post" target="kit-frame" onsubmit="this.querySelector('button').textContent='Inscrevendo...';setTimeout(()=>{this.innerHTML='<p style=&quot;font-weight:700&quot;>Inscrição feita! Confira seu e-mail para confirmar.</p>'},1200)" style="display:flex;gap:10px;flex-wrap:wrap;max-width:560px">
 <input type="email" name="email_address" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail" style="flex:1;min-width:220px;padding:14px 16px;border:2px solid var(--line,#ccc);border-radius:10px;font:inherit">
-<button type="submit" style="padding:14px 22px;border:0;border-radius:10px;background:#ffc94d;color:#10233b;font:inherit;font-weight:800;cursor:pointer">Quero receber</button>
+<button type="submit" style="padding:14px 22px;border:0;border-radius:10px;background:#3ec6a2;color:#10233b;font:inherit;font-weight:800;cursor:pointer">Quero receber</button>
 </form>
 <iframe name="kit-frame" title="Inscrição" style="display:none"></iframe>
 <p style="font-size:.9rem;opacity:.75">Sem spam. Cancele quando quiser.</p></section>
