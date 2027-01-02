@@ -246,38 +246,6 @@ header.nav{
 .tool-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
 .tool-foot .note{color:var(--panel-muted);font-size:.89rem;flex:1;min-width:230px}
 
-/* estudos */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.filter{
-  min-height:45px;padding:9px 18px;border-radius:999px;border:2px solid var(--ink);
-  background:var(--surface);color:var(--ink);font-weight:700;font-size:.95rem;cursor:pointer;
-  font-family:"Libre Franklin",sans-serif;
-}
-.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--coral)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.cards{grid-template-columns:1fr}}
-.card{border:2px solid var(--ink);background:var(--surface);display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(16,35,59,.14)}
-.card[hidden]{display:none}
-.poster{min-height:138px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
-.poster .cat{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.38);align-self:flex-start;padding:5px 10px;border-radius:999px}
-.poster .big{font-family:"Source Serif 4",serif;font-weight:900;font-style:italic;font-size:1.9rem;line-height:1.05}
-.p-navy{background:linear-gradient(135deg,#1d3557,#0d1d33)}
-.p-coral{background:linear-gradient(135deg,#ff4757,#155e8a)}
-.p-teal{background:linear-gradient(135deg,#1b7fb8,#0a2c47)}
-.p-mustard{background:linear-gradient(135deg,#3ec6a2,#ff4757)}
-.p-plum{background:linear-gradient(135deg,#5b3a8e,#2c1a4d)}
-.p-slate{background:linear-gradient(135deg,#3d5a80,#16283f)}
-.poster::after{content:"";position:absolute;right:-34px;top:-34px;width:128px;height:128px;border:2px solid rgba(255,255,255,.35);border-radius:50%;box-shadow:0 0 0 16px rgba(255,255,255,.08),0 0 0 34px rgba(255,255,255,.05)}
-.card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card-body h3{font-size:1.32rem;line-height:1.18}
-.card-body p{color:var(--muted);font-size:.97rem}
-.card-body .more{display:none;border-top:1px dashed var(--line);padding-top:11px}
-.card.open .more{display:block}
-.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.pauta-btn{min-height:44px;border:none;background:none;font-weight:700;color:var(--coral);cursor:pointer;font-size:.95rem;padding:10px 4px;font-family:"Libre Franklin",sans-serif;white-space:nowrap}
-
 /* cinema */
 .cinema{background:var(--panel);color:var(--panel-ink);border-block:3px solid var(--ink)}
 .cinema .sec-tag{color:var(--mustard)}
@@ -454,31 +422,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
     </div>
   </section>
 
-  <!-- ESTUDOS -->
-  <section id="estudos" style="padding-top:8px">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-tag">03 · Estudos &amp; pautas</p>
-        <h2>Perguntas que viram conteúdo</h2>
-        <p>As primeiras pautas do Nerd na Voz — uma para cada pilar, e duas para o cinema. Filtre pelo seu interesse e abra a pauta para ver o que cada estudo investiga.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar estudos por área">
-        <button class="filter" type="button" data-filter="todas" aria-pressed="true">Todas</button>
-        <button class="filter" type="button" data-filter="ciencia" aria-pressed="false">Ciência &amp; mente</button>
-        <button class="filter" type="button" data-filter="cultura" aria-pressed="false">História, cultura &amp; fé</button>
-        <button class="filter" type="button" data-filter="pratica" aria-pressed="false">Voz em prática</button>
-        <button class="filter" type="button" data-filter="cinema" aria-pressed="false">Cinema &amp; voz</button>
-      </div>
-      <div class="cards" id="cards"></div>
-    </div>
-  </section>
-
-
   <!-- AULAS -->
   <section class="aulas" id="aulas">
     <div class="wrap aulas-grid">
       <div>
-        <p class="sec-tag">04 · Aulas</p>
+        <p class="sec-tag">03 · Aulas</p>
         <h2>Quem não sabe pode aprender, <em>e quem já sabe pode melhorar.</em></h2>
         <p class="lead">O conteúdo do Nerd na Voz nasce da prática: Josiel Soares é cantor, professor de canto particular e diretor musical do ministério @dons_emlouvor. Na aula, todo esse estudo vira treino feito para a sua voz — falada, cantada, ou as duas.</p>
         <ul>
@@ -506,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   <section style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-tag">05 · Perguntas frequentes</p>
+        <p class="sec-tag">04 · Perguntas frequentes</p>
         <h2>Antes de mergulhar</h2>
       </div>
       <div class="faq">
@@ -535,7 +483,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   <section style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-tag">06 · Newsletter</p>
+        <p class="sec-tag">05 · Newsletter</p>
         <h2>Nerdices musicais no seu e-mail</h2>
         <p>Receba os artigos novos do Nerd na Voz e fique sabendo primeiro dos cursos e das aulas do Josiel.</p>
       </div>
@@ -552,7 +500,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   <div class="final">
     <div class="wrap">
       <h2>Sua voz tem <em>história</em>.<br>Vamos estudá-la?</h2>
-      <p>Explore os pilares, meça sua extensão no laboratório e acompanhe os estudos. A curiosidade é o primeiro exercício.</p>
+      <p>Explore os pilares, meça sua extensão no laboratório e leia o blog. A curiosidade é o primeiro exercício.</p>
       <div class="hero-ctas">
         <a class="btn btn-coral" href="/blog">Ler o blog</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/josiel.nnv/" target="_blank" rel="noopener">Seguir @josiel.nnv</a>
@@ -723,78 +671,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);f
   document.getElementById("resetRange").addEventListener("click", function(){ picks = []; render(); });
   render();
 
-  /* ---------- estudos ---------- */
-  var ESTUDOS = [
-    {cat:"ciencia", catLabel:"Ciência musical", cls:"p-navy", big:"O registro que vira",
-     title:"O que acontece na garganta quando a voz muda de registro?",
-     desc:"A famosa “quebra” entre voz de peito e falsete tem explicação física — e, entendendo o mecanismo, dá para atravessá-la sem tropeçar.",
-     more:"Na pauta: pregas vocais, ressonância, voz mista e por que a passagem é um lugar de ajuste, não de força."},
-    {cat:"ciencia", catLabel:"Psicologia musical", cls:"p-plum", big:"Minha voz é essa?",
-     title:"Por que sua voz gravada soa tão estranha?",
-     desc:"Você ouve a própria voz por dois caminhos ao mesmo tempo — pelo ar e pelos ossos do crânio. A gravação só devolve um deles. A psicologia explica o estranhamento.",
-     more:"Na pauta: condução óssea, identidade vocal e como se acostumar a ouvir a si mesmo sem se julgar."},
-    {cat:"cultura", catLabel:"Musicologia", cls:"p-slate", big:"A escala “certa”",
-     title:"Quem decidiu que essa escala soa certa?",
-     desc:"O que chamamos de afinação natural é, em parte, costume histórico. Um passeio pelos sistemas de afinação e pelo que eles revelam sobre cada época.",
-     more:"Na pauta: temperamento igual, afinações históricas e por que um coro antigo soaria “desafinado” aos nossos ouvidos."},
-    {cat:"cultura", catLabel:"Antropologia vocal", cls:"p-teal", big:"O canto de um povo",
-     title:"Cantos que guardam um povo inteiro",
-     desc:"Trabalho, lamento, celebração, passagem: antes da escrita, a memória de uma comunidade morava no canto. O que essas tradições ensinam sobre a voz coletiva.",
-     more:"Na pauta: tradição oral, função social do canto e o que se perde quando uma língua deixa de ser cantada."},
-    {cat:"cultura", catLabel:"História", cls:"p-mustard", big:"Antes do microfone",
-     title:"Da catedral ao microfone: a voz que mudou de tamanho",
-     desc:"Sem amplificação, cantar era projetar para o fundo da sala. Com o microfone, nasceu o canto íntimo, quase sussurrado. A tecnologia reescreveu a técnica.",
-     more:"Na pauta: arquitetura e projeção, a era da gravação e o nascimento de um novo ideal de timbre."},
-    {cat:"cultura", catLabel:"Teologia musical", cls:"p-coral", big:"Cantar a fé",
-     title:"Por que cantamos na fé? Salmos, hinos e louvor",
-     desc:"A Bíblia está cheia de música — e a igreja, desde sempre, canta o que crê. Um estudo sobre hinologia, liturgia e o papel de quem conduz o canto da congregação.",
-     more:"Na pauta: os salmos como cancioneiro, hinos que ensinam doutrina e a tensão saudável entre tradição e louvor contemporâneo."},
-    {cat:"pratica", catLabel:"Técnica · voz falada", cls:"p-teal", big:"Falar sem cansar",
-     title:"Voz falada também se treina",
-     desc:"Professor, pregador, locutor, dublador: quem fala profissionalmente usa um instrumento — e instrumento se afina. Projeção, dicção e resistência sem rouquidão no fim do dia.",
-     more:"Na pauta: apoio na fala, articulação, ritmo e pausa — e os hábitos que silenciosamente machucam a voz."},
-    {cat:"pratica", catLabel:"Técnica · voz cantada", cls:"p-coral", big:"Agudo sem gritar",
-     title:"O agudo potente é técnica, não força",
-     desc:"Aquela nota brilhante e cheia tem mecanismo: apoio, ressonância e vogal bem escolhida. O que muda quando o agudo sai limpo — e os sinais de que virou grito.",
-     more:"Na pauta: belting com segurança, passagem de registro e a progressão de treino para quem canta no louvor ou no palco."},
-    {cat:"cinema", catLabel:"Cinema · dublagem", cls:"p-navy", big:"A voz do personagem",
-     title:"Dublagem é interpretação, não substituição",
-     desc:"Recriar uma atuação em outra língua exige respiração, ritmo, intenção e sincronia com a boca em cena. Os bastidores vocais dos personagens que você conhece pela voz brasileira.",
-     more:"Na pauta: casting de voz, adaptação de texto, sincronia labial e como um dublador constrói um personagem só com a garganta."},
-    {cat:"cinema", catLabel:"Cinema · trilha sonora", cls:"p-plum", big:"A trilha que canta",
-     title:"Quando a trilha canta sem letra",
-     desc:"Coros, vocalises e cantos ancestrais na trilha sonora contam história antes do diálogo: anunciam um povo, uma perda, uma coroação. Antropologia e cinema se encontram no ouvido.",
-     more:"Na pauta: leitmotiv vocal, coro como símbolo e por que certos cantos de filme arrepiam mesmo sem entendermos a língua."}
-  ];
-  var cardsEl = document.getElementById("cards");
-  ESTUDOS.forEach(function(a){
-    var card = document.createElement("article");
-    card.className = "card";
-    card.dataset.cat = a.cat;
-    card.innerHTML =
-      "<div class='poster " + a.cls + "'><span class='cat'>" + a.catLabel + "</span><span class='big'>" + a.big + "</span></div>" +
-      "<div class='card-body'><h3>" + a.title + "</h3><p>" + a.desc + "</p>" +
-      "<p class='more'>" + a.more + "</p>" +
-      "<div class='card-foot'><span class='meta'>Estudo em preparação</span>" +
-      "<button class='pauta-btn' type='button' aria-expanded='false'>Ver a pauta +</button></div></div>";
-    var btn = card.querySelector(".pauta-btn");
-    btn.addEventListener("click", function(){
-      var open = card.classList.toggle("open");
-      btn.textContent = open ? "Fechar a pauta –" : "Ver a pauta +";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    cardsEl.appendChild(card);
-  });
-  document.querySelectorAll(".filter").forEach(function(f){
-    f.addEventListener("click", function(){
-      document.querySelectorAll(".filter").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      f.setAttribute("aria-pressed","true");
-      var v = f.dataset.filter;
-      cardsEl.querySelectorAll(".card").forEach(function(c){
-        c.hidden = !(v === "todas" || c.dataset.cat === v);
-      });
-    });
-  });
 })();
 </script>
 <a href="https://wa.me/5511936194445?text=Ol%C3%A1%2C%20Josiel!%20Quero%20saber%20mais%20sobre%20as%20aulas%20de%20canto." target="_blank" rel="noopener" aria-label="Falar com Josiel no WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg></a>
