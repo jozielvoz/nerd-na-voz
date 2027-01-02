@@ -11,6 +11,7 @@ const contentDir = path.join(root, 'content', 'artigos');
 
 export const PILARES = [
   'Ciência musical',
+  'Tecnologia',
   'Musicologia',
   'Teologia musical',
   'Antropologia vocal e musical',
@@ -235,12 +236,12 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
 });
 </script>`
     : `<div class="empty"><h2>Os primeiros artigos estão a caminho</h2>
-<p>Em breve, estudos sobre ciência musical, teologia, antropologia, psicologia, voz falada, voz cantada e a voz no cinema — um pilar de cada vez.</p></div>`;
+<p>Em breve, estudos sobre ciência musical, tecnologia, teologia, antropologia, psicologia, voz falada, voz cantada e a voz no cinema — um pilar de cada vez.</p></div>`;
 
   await mkdir(path.join(dist, 'blog'), { recursive: true });
   await writeFile(path.join(dist, 'blog', 'index.html'), layout({
     title: 'Blog',
-    description: 'Artigos do Nerd na Voz: ciência musical, musicologia, teologia musical, antropologia vocal, história, psicologia musical, voz falada, voz cantada e cinema e música.',
+    description: 'Artigos do Nerd na Voz: ciência musical, tecnologia, musicologia, teologia musical, antropologia vocal, história, psicologia musical, voz falada, voz cantada e cinema e música.',
     body: `<p class="kicker">Nerd na Voz · Blog</p>
 <h1>Nerdices musicais</h1>
 <p>Artigos de Josiel Soares sobre os pilares do Nerd na Voz.</p>
@@ -350,7 +351,7 @@ ${p.html}
 <body>
 <main>
 <div class="bio-topo"><img class="bio-foto" src="/assets/josiel.jpg" alt="Josiel Soares sorrindo ao microfone"><p class="kicker">Josiel Soares · Nerd na Voz</p></div>
-<p style="text-align:center">Cantor, professor de canto e diretor musical. Ciência, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
+<p style="text-align:center">Cantor, professor de canto e diretor musical. Ciência, tecnologia, história, teologia, psicologia e técnica vocal — da voz falada à cantada.</p>
 <div class="bio-links">
 ${bioLinks.map(([nome, desc, url, icone]) => `  <a href="${url}" rel="noopener">${ICONES[icone] || ''}<span style="display:block"><strong>${nome}</strong><span>${desc}</span></span></a>`).join('\n')}
 </div>
